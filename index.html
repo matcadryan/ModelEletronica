@@ -47,22 +47,21 @@
   /* ---------- topo ---------- */
   header{
     position:sticky; top:0; z-index:50;
-    background:color-mix(in srgb, var(--surface) 92%, transparent);
-    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
+    background:#ffffff;
+    border-bottom:1px solid #d8dfe9;
   }
   .topbar{display:flex; align-items:center; gap:14px; padding:10px 0}
-  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--ink); min-width:0}
+  .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:#2b3038; min-width:0}
   .brand img{width:58px; height:58px; object-fit:contain; flex:none}
   .brand-name{font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1.55rem; letter-spacing:.04em; line-height:1; white-space:nowrap}
-  .brand-name .azul{color:var(--blue)}
-  .brand-sub{font-size:.78rem; color:var(--ink-soft); letter-spacing:.06em; text-transform:uppercase; margin-top:3px; white-space:nowrap}
+  .brand-name .azul{color:#1f6fd6}
+  .brand-sub{font-size:.78rem; color:#59626f; letter-spacing:.06em; text-transform:uppercase; margin-top:3px; white-space:nowrap}
   nav{margin-left:auto; display:flex; align-items:center; gap:4px}
   nav a{
-    color:var(--ink); text-decoration:none; font-weight:600; font-size:.95rem; white-space:nowrap;
+    color:#2b3038; text-decoration:none; font-weight:600; font-size:.95rem; white-space:nowrap;
     padding:10px 9px; border-radius:10px; min-height:44px; display:inline-flex; align-items:center;
   }
-  nav a:hover{background:var(--surface-2)}
+  nav a:hover{background:#e9eef5}
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:9px;
     min-height:48px; padding:12px 22px; border-radius:12px; border:0; cursor:pointer;
@@ -99,6 +98,21 @@
   .hero-ctas{display:flex; flex-wrap:wrap; gap:12px}
   .hero .btn-ghost{color:#fff; border-color:rgba(255,255,255,.4)}
   .hero .btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+
+  /* ---------- horário de funcionamento ---------- */
+  .horario{margin-top:26px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px}
+  .horario .dias{font-weight:700; font-size:1.05rem; display:inline-flex; align-items:center; gap:8px}
+  .horario .dias svg{width:20px; height:20px; color:#6aa9ef}
+  .horario .faixa{
+    font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1.25rem; letter-spacing:.04em;
+    color:#fff; border:2px solid #6aa9ef; border-radius:999px; padding:3px 18px 5px; line-height:1.25;
+    white-space:nowrap;
+  }
+  .contato-card .horario{margin-top:6px; flex-direction:column; align-items:flex-start; gap:8px}
+  .contato-card .horario .dias{font-size:1.05rem}
+  .contato-card .horario .faixas{display:flex; flex-wrap:wrap; gap:8px}
+  .contato-card .horario .faixa{font-size:1.15rem; padding:2px 14px 4px}
 
   /* ---------- faixa de marcas autorizadas ---------- */
   .marcas{
@@ -273,7 +287,7 @@
   .contato-item{display:flex; gap:14px; align-items:flex-start}
   .contato-item svg{width:22px; height:22px; flex:none; margin-top:2px; color:#6aa9ef}
   .contato-item .rotulo{font-size:.78rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:#9fb0c6}
-  .contato-item .valor{font-weight:600; font-size:1.05rem}
+  .contato-item .valor{font-weight:600; font-size:1.05rem; overflow-wrap:anywhere}
   .contato-item a.valor{color:#fff; text-decoration:none; display:inline-block; padding:2px 0}
   .contato-item a.valor:hover{text-decoration:underline}
   .contato-card .btn{width:100%}
@@ -381,6 +395,14 @@
           Chamar no WhatsApp
         </a>
         <a class="btn btn-ghost" href="#como-funciona">Como funciona</a>
+      </div>
+      <div class="horario" aria-label="Horário de funcionamento: segunda a sexta-feira, das 8h30 às 12h e das 13h às 18h">
+        <span class="dias">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          Segunda a sexta-feira
+        </span>
+        <span class="faixa">08:30h – 12:00h</span>
+        <span class="faixa">13:00h – 18:00h</span>
       </div>
     </div>
   </div>
@@ -539,7 +561,7 @@
             <li><span><strong>Informe a marca e o modelo</strong> do aparelho e separe a nota fiscal de compra.</span></li>
             <li><span><strong>Chame no WhatsApp</strong> para confirmar se a marca está entre as autorizadas atendidas pela Model Eletrônica e conte qual defeito o aparelho apresentou.</span></li>
             <li><span><strong>Envie foto ou vídeo</strong> do problema e da etiqueta com modelo e número de série, se tiver — isso agiliza a avaliação.</span></li>
-            <li><span><strong>Combine a entrega</strong> na loja, na R. Cel. Guilherme de Paula, 947 - Centro, e aguarde a avaliação dentro das condições da garantia da marca.</span></li>
+            <li><span><strong>Combine a entrega</strong> na loja, na Rua Coronel Guilherme de Paula, nº 947 - Centro, e aguarde a avaliação dentro das condições da garantia da marca.</span></li>
           </ol>
         </div>
       </div>
@@ -595,7 +617,7 @@
         </details>
         <details>
           <summary>Preciso levar o aparelho para a assistência técnica?</summary>
-          <div class="resp"><p>Primeiro descreva o aparelho e o defeito pelo WhatsApp. Pela conversa você recebe a orientação de como proceder e combina a entrega na loja, na R. Cel. Guilherme de Paula, 947 - Centro.</p></div>
+          <div class="resp"><p>Primeiro descreva o aparelho e o defeito pelo WhatsApp. Pela conversa você recebe a orientação de como proceder e combina a entrega na loja, na Rua Coronel Guilherme de Paula, nº 947 - Centro.</p></div>
         </details>
         <details>
           <summary>Quanto custa o serviço ou o componente?</summary>
@@ -607,11 +629,11 @@
         </details>
         <details>
           <summary>Qual é o horário de funcionamento?</summary>
-          <div class="resp"><p>Confirme o horário de atendimento pelo WhatsApp (42) 99999-0003 ou pelo Instagram <a href="https://www.instagram.com/modeleletronica/" target="_blank" rel="noopener">@modeleletronica</a> antes de ir até a loja.</p></div>
+          <div class="resp"><p>De segunda a sexta-feira, das 08:30h às 12:00h e das 13:00h às 18:00h.</p></div>
         </details>
         <details>
           <summary>Onde fica a Model Eletrônica?</summary>
-          <div class="resp"><p>Na R. Cel. Guilherme de Paula, 947 - Centro, Laranjeiras do Sul - PR, 85301-220. O mapa e o botão de rotas estão na seção de contato, logo abaixo.</p></div>
+          <div class="resp"><p>Na Rua Coronel Guilherme de Paula, nº 947 - Centro, Laranjeiras do Sul - PR, 85301-220. O mapa e o botão de rotas estão na seção de contato, logo abaixo.</p></div>
         </details>
       </div>
     </div>
@@ -631,7 +653,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
             <div>
               <div class="rotulo">Endereço</div>
-              <div class="valor">R. Cel. Guilherme de Paula, 947 - Centro<br>Laranjeiras do Sul - PR, 85301-220</div>
+              <div class="valor">Rua Coronel Guilherme de Paula, nº 947 - Centro<br>Laranjeiras do Sul - PR, 85301-220</div>
             </div>
           </div>
           <div class="contato-item">
@@ -639,6 +661,20 @@
             <div>
               <div class="rotulo">WhatsApp</div>
               <a class="valor" href="https://wa.me/5542999990003" target="_blank" rel="noopener">(42) 99999-0003</a>
+            </div>
+          </div>
+          <div class="contato-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>
+              <div class="rotulo">Telefone</div>
+              <a class="valor" href="tel:+554236354006">(42) 3635-4006</a>
+            </div>
+          </div>
+          <div class="contato-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <div>
+              <div class="rotulo">E-mail</div>
+              <a class="valor" href="mailto:modeleletronica@hotmail.com">modeleletronica@hotmail.com</a>
             </div>
           </div>
           <div class="contato-item">
@@ -652,7 +688,13 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
             <div>
               <div class="rotulo">Horário de funcionamento</div>
-              <div class="valor">A confirmar pelo WhatsApp</div>
+              <div class="horario" aria-label="Segunda a sexta-feira, das 8h30 às 12h e das 13h às 18h">
+                <span class="dias">Segunda a sexta-feira</span>
+                <span class="faixas">
+                  <span class="faixa">08:30h – 12:00h</span>
+                  <span class="faixa">13:00h – 18:00h</span>
+                </span>
+              </div>
             </div>
           </div>
           <a class="btn btn-whats" href="https://wa.me/5542999990003?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Model%20Eletr%C3%B4nica%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
@@ -685,6 +727,10 @@
       <a href="https://www.instagram.com/modeleletronica/" target="_blank" rel="noopener">@modeleletronica</a>
       &nbsp;·&nbsp;
       <a href="https://wa.me/5542999990003" target="_blank" rel="noopener">(42) 99999-0003</a>
+      &nbsp;·&nbsp;
+      <a href="tel:+554236354006">(42) 3635-4006</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:modeleletronica@hotmail.com">modeleletronica@hotmail.com</a>
     </span>
   </div>
 </footer>

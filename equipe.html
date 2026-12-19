@@ -78,7 +78,9 @@
   img{max-width:100%; display:block}
   a{color:var(--blue)}
   h1,h2,h3{font-family:"Barlow Condensed","Barlow",sans-serif; line-height:1.05; margin:0; letter-spacing:.01em}
-  .wrap{width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+  /* conteúdo ocupando a largura da tela, só com uma margem pequena
+     nas bordas (16px a 48px de cada lado conforme a largura) */
+  .wrap{width:calc(100% - clamp(32px,4vw,96px)); margin-inline:auto}
 
   /* ---------- topo ---------- */
   header{
@@ -535,6 +537,18 @@
   }
   .whats-flutuante svg{width:30px; height:30px}
 
+  /* tela larga (PC): os blocos acompanham a largura, sem sobra interna */
+  @media (min-width:1200px){
+    .hero h1{max-width:980px}
+    .hero p{max-width:720px}
+    .equipe-hero p{max-width:760px}
+    .colaborador-foto{aspect-ratio:4/3}
+    .bloco-head{max-width:860px}
+    .garantia p{max-width:680px}
+    .duvidas{max-width:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 22px; align-items:start}
+    .duvidas details{margin-bottom:0}
+    .contato-grid{grid-template-columns:minmax(0,440px) minmax(0,1fr)}
+  }
   @media (max-width:1120px){
     nav a.nav-link{display:none}
   }

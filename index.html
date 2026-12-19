@@ -1041,7 +1041,7 @@
               <span>Confirme <strong>disponibilidade e valor</strong> antes de ir até a loja</span>
             </li>
           </ul>
-          <a class="btn btn-blue" href="https://wa.me/5542999990003?text=Ol%C3%A1!%20Estou%20procurando%20um%20componente%20eletr%C3%B4nico.%20Voc%C3%AAs%20t%C3%AAm%20disponibilidade%3F" target="_blank" rel="noopener">Consultar componente</a>
+          <a class="btn btn-blue" href="#mensagem" data-assunto="componentes">Consultar componente</a>
         </div>
       </article>
 
@@ -1066,7 +1066,7 @@
               <span>Combine a <strong>entrega do aparelho</strong> na loja</span>
             </li>
           </ul>
-          <a class="btn btn-blue" href="https://wa.me/5542999990003?text=Ol%C3%A1!%20Preciso%20de%20assist%C3%AAncia%20t%C3%A9cnica.%20Posso%20descrever%20o%20defeito%20do%20meu%20aparelho%3F" target="_blank" rel="noopener">Pedir assistência</a>
+          <a class="btn btn-blue" href="#mensagem" data-assunto="assistencia">Pedir assistência</a>
         </div>
       </article>
 
@@ -1482,6 +1482,33 @@
     if (assunto === "garantia") escolher("garantia"); else montarMensagem();
   });
 
+  /* Desce pra janela "Qual a sua necessidade?" já com o assunto
+     selecionado, destaca a caixa e põe o cursor nos detalhes —
+     a pessoa só escreve o que precisa e envia pelo WhatsApp. */
+  function irParaMensagem(novoAssunto) {
+    escolher(novoAssunto);
+    var secao = document.getElementById("mensagem");
+    if (secao) secao.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    var caixa = document.querySelector(".mensagem");
+    if (caixa) {
+      caixa.classList.add("destaque");
+      setTimeout(function () { caixa.classList.remove("destaque"); }, 2400);
+    }
+    setTimeout(function () {
+      detalhes.focus({ preventScroll: true });
+    }, 650);
+  }
+
+  /* Botões "Consultar componente" e "Pedir assistência": vão direto
+     pra janela "Qual a sua necessidade?", cada um já com o seu
+     assunto selecionado, em vez de abrir o WhatsApp na hora. */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-assunto]"), function (botao) {
+    botao.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      irParaMensagem(botao.getAttribute("data-assunto"));
+    });
+  });
+
   /* clicar numa marca da faixa: desce pra "Qual a sua necessidade?"
      já com garantia selecionada e a marca preenchida; a pessoa só
      conta qual é o problema. Delegação no contêiner pra valer
@@ -1495,17 +1522,7 @@
         (botao.textContent || "").trim();
       if (!nome) return;
       marcaSelecionada.value = nome;
-      escolher("garantia");
-      var secao = document.getElementById("mensagem");
-      if (secao) secao.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-      var caixa = document.querySelector(".mensagem");
-      if (caixa) {
-        caixa.classList.add("destaque");
-        setTimeout(function () { caixa.classList.remove("destaque"); }, 2400);
-      }
-      setTimeout(function () {
-        detalhes.focus({ preventScroll: true });
-      }, 650);
+      irParaMensagem("garantia");
     });
   }
   montarMensagem();

@@ -153,16 +153,16 @@
     text-transform:uppercase; letter-spacing:.02em; font-size:.88rem; padding:10px 5px;
   }
   nav a:hover{background:#e9eef5}
-  /* botão HOME: primeiro item do menu, ao lado de Componentes,
-     volta para o topo da página */
+  /* botão INÍCIO: primeiro item do menu, ao lado de Componentes,
+     volta para o topo da página (sem fundo, igual aos outros itens) */
   nav a.nav-home{
-    background:#1f6fd6; color:#fff; border-radius:999px;
-    padding:8px 14px; min-height:40px; font-weight:700; gap:7px;
+    background:transparent; color:#2b3038; border-radius:10px;
+    padding:10px 5px; min-height:44px; gap:7px;
   }
   nav a.nav-home svg{width:16px; height:16px; flex:none}
-  nav a.nav-home:hover{background:#1859ad}
+  nav a.nav-home:hover{background:#e9eef5}
   nav a.nav-home:focus-visible{outline:3px solid #1f6fd6; outline-offset:2px}
-  /* HOME/brand levam ao topo de verdade (sem ficar sob o menu fixo) */
+  /* INÍCIO/brand levam ao topo de verdade (sem ficar sob o menu fixo) */
   #inicio{scroll-margin-top:90px}
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:9px;
@@ -1006,7 +1006,7 @@
       </span>
     </a>
     <nav aria-label="Seções da página">
-        <a class="nav-link nav-home" href="#inicio" aria-label="Home — voltar para o topo da página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>Home</a>
+        <a class="nav-link nav-home" href="#inicio" aria-label="Início — voltar para o topo da página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>Início</a>
       <a class="nav-link" href="#componentes">Componentes</a>
       <a class="nav-link" href="#assistencia">Assistência técnica</a>
       <a class="nav-link" href="#como-funciona">Como funciona</a>

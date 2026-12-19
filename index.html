@@ -1151,8 +1151,11 @@
   <!-- Nossa equipe: colaboradores na própria página inicial,
        depois das garantias e antes do contato. Carrossel em loop
        com 8 cartões (5 visíveis), um passo a cada 5 segundos,
-       sem contador e sem zoom. -->
-  <section class="bloco" id="equipe" aria-labelledby="titulo-equipe">
+       sem contador e sem zoom.
+       OCULTO a pedido do Adryan (19/12/2026) até ter as fotos de
+       todos os colaboradores: para reativar, basta tirar o
+       atributo hidden da section abaixo. -->
+  <section class="bloco" id="equipe" aria-labelledby="titulo-equipe" hidden>
     <div class="wrap">
       <div class="bloco-head">
         <div class="regua"></div>
@@ -1747,6 +1750,8 @@
   var janela = document.querySelector(".equipe-carrossel");
   var trilha = document.querySelector(".equipe-grade");
   if (!janela || !trilha) return;
+  /* seção oculta (aguardando as fotos dos colaboradores): não roda */
+  if (janela.closest && janela.closest("[hidden]")) return;
   var semMovimento = window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var posicao = 0, total = 0, timer = null, volta = null, pausado = false;

@@ -397,9 +397,8 @@
 
      <div id="vista-recuperar" hidden>
       <h2>Recuperar senha</h2>
-      <p class="sub">Enviamos um link para o e-mail da loja,
-        <strong>modeleletronica@hotmail.com</strong>. Abrindo o link,
-        você cria uma senha nova para o painel.</p>
+      <p class="sub">Enviamos um link para o e-mail cadastrado da
+        loja. Abrindo o link, você cria uma senha nova para o painel.</p>
       <div class="erro-caixa" id="recuperar-erro" role="alert"></div>
       <div class="ok-caixa" id="recuperar-ok" role="status"></div>
       <button class="btn" type="button" id="btn-enviar-link">Enviar link para o e-mail da loja</button>
@@ -905,7 +904,7 @@ function iniciarPainel() {
     api("/auth/v1/recover?redirect_to=" + encodeURIComponent(enderecoPainel()), {
       method: "POST", body: { email: EMAIL_LOJA }
     }).then(function () {
-      caixa("recuperar-ok", "Link enviado para " + EMAIL_LOJA +
+      caixa("recuperar-ok", "Link enviado para o e-mail cadastrado da loja" +
         ". Abra o e-mail (confira também o lixo eletrônico/spam) e toque no link" +
         " para criar a senha nova. O link vale por pouco tempo e só pode ser usado uma vez.");
       var espera = 60;

@@ -910,6 +910,10 @@ function iniciarPainel() {
       pendencias.push(["A equipe ainda não está no banco; o site mostra Sabrina e Pamela do arquivo.",
         "equipe", "Salvar a equipe"]);
     }
+    if (!equipeVisivelNoSite()) {
+      pendencias.push(["O carrossel da equipe está oculto no site pelo interruptor da aba Equipe.",
+        "equipe", "Mostrar o carrossel"]);
+    }
     if (!dados.marcas.length) {
       pendencias.push(["As marcas ainda não estão no banco; o site mostra a lista do arquivo.",
         "marcas", "Salvar as marcas"]);
@@ -1143,9 +1147,73 @@ function iniciarPainel() {
   }
 
   /* ---------- equipe ---------- */
+  /* Interruptor da seção inteira: grava team_visible em
+     site_settings na hora que toca (sem botão salvar) e o site
+     oculta ou mostra a seção Nossa equipe. Sem a chave no banco,
+     o carrossel fica visível. */
+  function equipeVisivelNoSite() {
+    var linha = dados.contatos.filter(function (l) {
+      return l.key === "team_visible";
+    })[0];
+    return !(linha && /^(false|0|nao|não|oculto|hidden)$/i
+      .test(String(linha.value || "").trim()));
+  }
+  function cardVisibilidadeEquipe() {
+    var card = el("div", "card");
+    var cab = el("div", "card-cab");
+    cab.appendChild(el("h2", null, "Carrossel no site"));
+    var selo = el("span", "selo");
+    cab.appendChild(selo);
+    card.appendChild(cab);
+    card.appendChild(el("p", "ref",
+      "Oculta ou mostra a seção Nossa equipe inteira na página " +
+      "inicial — por exemplo, até ter a foto de todos os " +
+      "colaboradores. Vale na hora que você toca no interruptor, " +
+      "sem precisar salvar cada pessoa."));
+    var lab = el("label", "check");
+    var input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = equipeVisivelNoSite();
+    lab.appendChild(input);
+    lab.appendChild(document.createTextNode(
+      "Mostrar o carrossel da equipe no site"));
+    card.appendChild(lab);
+    function atualizarSelo() {
+      selo.className = "selo " + (input.checked ? "publicado" : "oculto");
+      selo.textContent = input.checked ? "visível no site" : "oculto no site";
+    }
+    atualizarSelo();
+    input.addEventListener("change", function () {
+      var mostrar = input.checked;
+      input.disabled = true;
+      atualizarSelo();
+      api("/rest/v1/site_settings?on_conflict=key", {
+        method: "POST",
+        prefer: "resolution=merge-duplicates,return=representation",
+        body: [{ key: "team_visible", value: mostrar ? "true" : "false" }]
+      }).then(function () {
+        var linha = dados.contatos.filter(function (l) {
+          return l.key === "team_visible";
+        })[0];
+        if (linha) linha.value = mostrar ? "true" : "false";
+        else dados.contatos.push({ key: "team_visible",
+          value: mostrar ? "true" : "false" });
+        desenharResumo();
+        toast(mostrar
+          ? "Carrossel da equipe visível no site."
+          : "Carrossel da equipe oculto no site.");
+      }).catch(function (e) {
+        input.checked = !mostrar;
+        atualizarSelo();
+        toast("Não salvou: " + e.message, true);
+      }).then(function () { input.disabled = false; });
+    });
+    return card;
+  }
   function desenharEquipe() {
     var secao = $("aba-equipe");
     secao.textContent = "";
+    secao.appendChild(cardVisibilidadeEquipe());
     var lista = dados.equipe.length ? dados.equipe.slice()
       : EQUIPE_PADRAO.map(function (m) { return Object.assign({ _novo: true }, m); });
     if (!dados.equipe.length) {

@@ -153,7 +153,7 @@
     text-transform:uppercase; letter-spacing:.02em; font-size:.88rem; padding:10px 5px;
   }
   nav a:hover{background:#e9eef5}
-  /* botão INÍCIO: primeiro item do menu, ao lado de Componentes,
+  /* botão INÍCIO: primeiro item do menu, ao lado de Garantias,
      volta para o topo da página (sem fundo, igual aos outros itens) */
   nav a.nav-home{
     background:transparent; color:#2b3038; border-radius:10px;
@@ -608,12 +608,20 @@
      (#colaboradores). A pontinha aponta para baixo, para a
      seção de contato logo abaixo dele. */
   .balao-equipe{
-    position:relative; display:inline-flex; align-items:center; gap:10px;
+    position:relative; display:inline-flex; align-items:center; gap:12px;
     max-width:100%; background:#1f6fd6; color:#fff; text-decoration:none;
     font-weight:700; font-size:1.08rem; line-height:1.25;
-    padding:13px 22px; border-radius:999px; margin-bottom:26px;
+    padding:8px 22px 8px 10px; border-radius:999px; margin-bottom:26px;
     box-shadow:0 12px 26px rgba(31,111,214,.32);
   }
+  /* mini fotos da equipe dentro do balão, sobrepostas */
+  .balao-equipe-fotos{display:inline-flex; align-items:center; flex:none}
+  .balao-equipe-fotos img{
+    width:40px; height:40px; border-radius:50%; object-fit:cover; object-position:center 25%;
+    border:2px solid #fff; background:#1859ad; display:block;
+    box-shadow:0 2px 8px rgba(10,35,70,.35);
+  }
+  .balao-equipe-fotos img + img{margin-left:-13px}
   .balao-equipe::after{
     content:""; position:absolute; left:40px; bottom:-7px;
     width:18px; height:18px; background:#1f6fd6;
@@ -1007,13 +1015,13 @@
     </a>
     <nav aria-label="Seções da página">
         <a class="nav-link nav-home" href="#inicio" aria-label="Início — voltar para o topo da página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>Início</a>
+      <a class="nav-link" href="#garantias">Garantias</a>
       <a class="nav-link" href="#componentes">Componentes</a>
       <a class="nav-link" href="#assistencia">Assistência técnica</a>
       <a class="nav-link" href="#como-funciona">Como funciona</a>
-      <a class="nav-link" href="#garantias">Garantias</a>
-      <a class="nav-link" href="#duvidas">Dúvidas</a>
       <a class="nav-link" id="nav-colaboradores" href="#colaboradores">Nossa Equipe</a>
-      <a class="nav-link" href="#contato">Contato</a>
+      <a class="nav-link" href="#contato">Contatos</a>
+      <a class="nav-link" href="#duvidas">Dúvidas</a>
       <a class="btn btn-whats" href="https://wa.me/5542999990003?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Model%20Eletr%C3%B4nica%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
         WhatsApp
@@ -1128,6 +1136,35 @@
     </div>
   </div>
 
+  <!-- Garantias -->
+  <section class="bloco" id="garantias" aria-labelledby="titulo-garantias">
+    <div class="wrap">
+      <div class="garantia">
+        <div>
+          <div class="selo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V5.5L12 3z"/><path d="M9 11.5l2.2 2.2L15.5 9.4" stroke-linecap="round"/></svg>
+          </div>
+          <h2 id="titulo-garantias" data-db="garantias/main.title">Garantias das marcas autorizadas</h2>
+          <p data-db="garantias/main.body">A Model Eletrônica atende as garantias das marcas para as quais é assistência autorizada. Se o seu aparelho apresentou defeito dentro do prazo de garantia do fabricante, chame no WhatsApp informando a marca e o modelo para confirmar o atendimento antes de levar o aparelho até a loja.</p>
+          <a class="btn btn-whats" href="#mensagem" data-assunto="garantia">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Acionar garantia da marca no WhatsApp
+          </a>
+          <p class="prazo"><strong>Prazo e cobertura:</strong> são os definidos pela marca, conforme a nota fiscal e o termo de garantia do fabricante. Confirme se a marca do seu aparelho está entre as autorizadas pelo WhatsApp (42) 99999-0003.</p>
+        </div>
+        <div class="garantia-lista">
+          <h3>Como acionar</h3>
+          <ol>
+            <li><span><strong>Informe a marca e o modelo</strong> do aparelho e separe a nota fiscal de compra.</span></li>
+            <li><span><strong>Chame no WhatsApp</strong> para confirmar se a marca está entre as autorizadas atendidas pela Model Eletrônica e conte qual defeito o aparelho apresentou.</span></li>
+            <li><span><strong>Envie foto ou vídeo</strong> do problema e da etiqueta com modelo e número de série, se tiver — isso agiliza a avaliação.</span></li>
+            <li><span><strong>Combine a entrega</strong> na loja, na Rua Coronel Guilherme de Paula, nº 947 - Centro, e aguarde a avaliação dentro das condições da garantia da marca.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Componentes e assistência técnica -->
   <div class="wrap frentes">
     <div class="frentes-grid">
@@ -1213,35 +1250,6 @@
     </div>
   </section>
 
-  <!-- Garantias -->
-  <section class="bloco" id="garantias" aria-labelledby="titulo-garantias">
-    <div class="wrap">
-      <div class="garantia">
-        <div>
-          <div class="selo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V5.5L12 3z"/><path d="M9 11.5l2.2 2.2L15.5 9.4" stroke-linecap="round"/></svg>
-          </div>
-          <h2 id="titulo-garantias" data-db="garantias/main.title">Garantias das marcas autorizadas</h2>
-          <p data-db="garantias/main.body">A Model Eletrônica atende as garantias das marcas para as quais é assistência autorizada. Se o seu aparelho apresentou defeito dentro do prazo de garantia do fabricante, chame no WhatsApp informando a marca e o modelo para confirmar o atendimento antes de levar o aparelho até a loja.</p>
-          <a class="btn btn-whats" href="#mensagem" data-assunto="garantia">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-            Acionar garantia da marca no WhatsApp
-          </a>
-          <p class="prazo"><strong>Prazo e cobertura:</strong> são os definidos pela marca, conforme a nota fiscal e o termo de garantia do fabricante. Confirme se a marca do seu aparelho está entre as autorizadas pelo WhatsApp (42) 99999-0003.</p>
-        </div>
-        <div class="garantia-lista">
-          <h3>Como acionar</h3>
-          <ol>
-            <li><span><strong>Informe a marca e o modelo</strong> do aparelho e separe a nota fiscal de compra.</span></li>
-            <li><span><strong>Chame no WhatsApp</strong> para confirmar se a marca está entre as autorizadas atendidas pela Model Eletrônica e conte qual defeito o aparelho apresentou.</span></li>
-            <li><span><strong>Envie foto ou vídeo</strong> do problema e da etiqueta com modelo e número de série, se tiver — isso agiliza a avaliação.</span></li>
-            <li><span><strong>Combine a entrega</strong> na loja, na Rua Coronel Guilherme de Paula, nº 947 - Centro, e aguarde a avaliação dentro das condições da garantia da marca.</span></li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Monte sua mensagem -->
   <section class="bloco" id="mensagem" aria-labelledby="titulo-mensagem">
     <div class="wrap">
@@ -1277,30 +1285,6 @@
             Enviar pelo WhatsApp
           </a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Dúvidas -->
-  <section class="bloco" id="duvidas">
-    <div class="wrap">
-      <div class="bloco-head">
-        <div class="regua"></div>
-        <h2 data-db="duvidas/main.title">Dúvidas frequentes</h2>
-      </div>
-      <div class="duvidas">
-        <details>
-          <summary data-db="duvidas/faq-1.title">Preciso levar o aparelho para a assistência técnica?</summary>
-          <div class="resp"><p data-db="duvidas/faq-1.body">Primeiro descreva o aparelho e o defeito pelo WhatsApp. Pela conversa você recebe a orientação de como proceder e combina a entrega na loja, na Rua Coronel Guilherme de Paula, nº 947 - Centro.</p></div>
-        </details>
-        <details>
-          <summary data-db="duvidas/faq-2.title">Quanto custa o serviço?</summary>
-          <div class="resp"><p data-db="duvidas/faq-2.body">Os valores são informados pelo WhatsApp, de acordo com a avaliação do aparelho. É só chamar e descrever o que você precisa.</p></div>
-        </details>
-        <details>
-          <summary data-db="duvidas/faq-3.title">Como aciono a garantia da marca?</summary>
-          <div class="resp"><p data-db="duvidas/faq-3.body">A Model Eletrônica atende as garantias das marcas para as quais é autorizada. Chame no WhatsApp (42) 99999-0003 informando a marca e o modelo do aparelho, com a nota fiscal em mãos, e descreva o defeito para confirmar o atendimento. O passo a passo completo está na seção <a href="#garantias">Garantias</a>, acima.</p></div>
-        </details>
       </div>
     </div>
   </section>
@@ -1435,7 +1419,7 @@
   <!-- Contato -->
   <section class="bloco" id="contato">
     <div class="wrap">
-      <a class="balao-equipe" href="#colaboradores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.2c2.6.2 4.4 1.9 5 4.8"/></svg>Conheça nossa equipe <span class="seta" aria-hidden="true">&rarr;</span></a>
+      <a class="balao-equipe" href="#colaboradores"><span class="balao-equipe-fotos" aria-hidden="true"><img src="assets/equipe-mini-sabrina.jpg" alt="" width="160" height="160" loading="lazy"><img src="assets/equipe-mini-pamela.jpg" alt="" width="160" height="160" loading="lazy"></span>Conheça nossa equipe <span class="seta" aria-hidden="true">&rarr;</span></a>
         <div class="bloco-head">
         <div class="regua"></div>
         <h2 data-db="contato/main.title">Contato e localização</h2>
@@ -1516,6 +1500,30 @@
             </span>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dúvidas -->
+  <section class="bloco" id="duvidas">
+    <div class="wrap">
+      <div class="bloco-head">
+        <div class="regua"></div>
+        <h2 data-db="duvidas/main.title">Dúvidas frequentes</h2>
+      </div>
+      <div class="duvidas">
+        <details>
+          <summary data-db="duvidas/faq-1.title">Preciso levar o aparelho para a assistência técnica?</summary>
+          <div class="resp"><p data-db="duvidas/faq-1.body">Primeiro descreva o aparelho e o defeito pelo WhatsApp. Pela conversa você recebe a orientação de como proceder e combina a entrega na loja, na Rua Coronel Guilherme de Paula, nº 947 - Centro.</p></div>
+        </details>
+        <details>
+          <summary data-db="duvidas/faq-2.title">Quanto custa o serviço?</summary>
+          <div class="resp"><p data-db="duvidas/faq-2.body">Os valores são informados pelo WhatsApp, de acordo com a avaliação do aparelho. É só chamar e descrever o que você precisa.</p></div>
+        </details>
+        <details>
+          <summary data-db="duvidas/faq-3.title">Como aciono a garantia da marca?</summary>
+          <div class="resp"><p data-db="duvidas/faq-3.body">A Model Eletrônica atende as garantias das marcas para as quais é autorizada. Chame no WhatsApp (42) 99999-0003 informando a marca e o modelo do aparelho, com a nota fiscal em mãos, e descreva o defeito para confirmar o atendimento. O passo a passo completo está na seção <a href="#garantias">Garantias</a>, acima.</p></div>
+        </details>
       </div>
     </div>
   </section>
@@ -2501,6 +2509,28 @@ window.MODEL_SUPABASE = {
       var numeroR = reservado.querySelector(".numero");
       if (numeroR) numeroR.textContent = ("0" + (n + 1)).slice(-2);
       grade.appendChild(reservado);
+    }
+    /* mini fotos do balão "Conheça nossa equipe" (página inicial):
+       acompanha a equipe do painel, até 4 rostos sobrepostos;
+       sem foto no banco, ficam as miniaturas do HTML */
+    var balaoFotos = document.querySelector(".balao-equipe-fotos");
+    if (balaoFotos) {
+      var minis = [];
+      membros.forEach(function (membro) {
+        var url = fotoDoBanco(membro.photo_url);
+        if (url && minis.length < 4) minis.push(url);
+      });
+      if (minis.length) {
+        balaoFotos.textContent = "";
+        minis.forEach(function (url) {
+          var mini = document.createElement("img");
+          mini.alt = "";
+          mini.loading = "lazy";
+          mini.addEventListener("error", function () { mini.remove(); });
+          mini.src = url;
+          balaoFotos.appendChild(mini);
+        });
+      }
     }
     if (window.__equipeCarrosselReiniciar) {
       window.__equipeCarrosselReiniciar();

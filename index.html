@@ -224,21 +224,22 @@
     font-family:"Barlow",sans-serif; font-weight:600; font-size:.72rem;
     letter-spacing:.02em; text-transform:none; color:#a9c8f2; line-height:1.25;
   }
+  /* A janela é uma área rolável de verdade: dá pra arrastar com o
+     dedo (ou rolar com o mouse) e alcançar qualquer marca, e o
+     script avança a rolagem sozinho pra faixa rolar sem parar.
+     A barra de rolagem fica escondida; o degradê nas pontas mostra
+     que tem mais marca dos lados. */
   .marcas-janela{
     flex:1 1 auto; min-width:0; display:flex; align-items:center;
-    padding:14px 0; overflow:hidden;
+    padding:14px 0; overflow-x:auto; overflow-y:hidden;
+    scrollbar-width:none; -ms-overflow-style:none;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);
             mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);
   }
+  .marcas-janela::-webkit-scrollbar{display:none}
   .marcas-trilha{
     display:flex; flex-wrap:nowrap; align-items:center;
     width:max-content; max-width:none; flex:none;
-    animation:marcas-rodando 40s linear infinite;
-    will-change:transform;
-  }
-  @keyframes marcas-rodando{
-    from{transform:translateX(-50%)}
-    to{transform:translateX(0)}
   }
   .marcas-grupo{
     display:flex; flex-wrap:nowrap; align-items:center; gap:28px;
@@ -256,29 +257,30 @@
     content:""; width:8px; height:8px; border-radius:50%;
     background:rgba(255,255,255,.55); flex:none;
   }
-  /* mouse sobre a faixa: pausa a corrida, as palavras pulsam com contorno neon */
-  .marcas-janela:hover .marcas-trilha,
-  .marcas-janela:focus-within .marcas-trilha,
-  .marcas-janela:active .marcas-trilha{animation-play-state:paused}
   .marca:focus-visible{outline:3px solid #fff; outline-offset:3px; border-radius:6px}
-  .marcas-janela:hover .marca{
-    animation:marca-pulso .9s ease-in-out infinite;
-    text-shadow:
-      0 0 2px #fff,
-      0 0 6px #a5f3fc,
-      0 0 12px #22d3ee,
-      0 0 22px #00b0ff,
-      0 0 36px rgba(0,176,255,.75);
-  }
-  .marcas-janela:hover .marca:hover{
-    animation-name:marca-pulso-forte;
-    text-shadow:
-      0 0 2px #fff,
-      0 0 8px #fff,
-      0 0 14px #a5f3fc,
-      0 0 26px #22d3ee,
-      0 0 44px #00b0ff,
-      0 0 64px rgba(0,176,255,.9);
+  /* mouse sobre a faixa: o script pausa a corrida e as palavras
+     pulsam com contorno neon. Só onde há mouse de verdade: no
+     celular o :hover fica grudado depois do toque. */
+  @media (hover:hover) and (pointer:fine){
+    .marcas-janela:hover .marca{
+      animation:marca-pulso .9s ease-in-out infinite;
+      text-shadow:
+        0 0 2px #fff,
+        0 0 6px #a5f3fc,
+        0 0 12px #22d3ee,
+        0 0 22px #00b0ff,
+        0 0 36px rgba(0,176,255,.75);
+    }
+    .marcas-janela:hover .marca:hover{
+      animation-name:marca-pulso-forte;
+      text-shadow:
+        0 0 2px #fff,
+        0 0 8px #fff,
+        0 0 14px #a5f3fc,
+        0 0 26px #22d3ee,
+        0 0 44px #00b0ff,
+        0 0 64px rgba(0,176,255,.9);
+    }
   }
   @keyframes marca-pulso{
     0%,100%{transform:scale(1)}
@@ -291,19 +293,24 @@
   @media (max-width:640px){
     .marcas{flex-direction:column}
     .marcas-rotulo{font-size:.95rem; padding:10px 14px; letter-spacing:.07em}
-    /* no celular as marcas ficam paradas e todas visíveis, pra
-       dar pra tocar na certa sem caçar alvo em movimento */
-    .marcas-janela{padding:10px 16px 14px; width:100%; -webkit-mask-image:none; mask-image:none}
-    .marcas-trilha{animation:none; flex-wrap:wrap; width:100%; max-width:100%; justify-content:center}
-    .marcas-grupo{flex:1 1 100%; min-width:0; flex-wrap:wrap; justify-content:center; padding-right:0; gap:2px 18px}
-    .marcas-grupo[aria-hidden="true"]{display:none}
-    .marca{font-size:1.12rem; letter-spacing:.08em; gap:18px; padding:7px 0}
+    /* no celular a faixa rola igual no computador, numa linha só
+       (os dois grupos lado a lado fazem a volta sem emenda),
+       pausando enquanto o dedo está encostado, pra o toque
+       acertar a marca e o clique continuar funcionando. */
+    .marcas-janela{
+      padding:10px 0; width:100%;
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);
+              mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);
+    }
+    .marcas-grupo{gap:22px; padding-right:22px}
+    .marca{font-size:1.22rem; letter-spacing:.1em; gap:22px; padding:10px 0}
   }
   @media (prefers-reduced-motion: reduce){
-    .marcas-janela{-webkit-mask-image:none; mask-image:none; padding-inline:22px}
-    .marcas-trilha{animation:none; flex-wrap:wrap; width:100%; max-width:100%; justify-content:center}
-    .marcas-grupo{flex:1 1 100%; min-width:0; flex-wrap:wrap; justify-content:center; padding-right:0; row-gap:8px}
-    .marcas-grupo[aria-hidden="true"]{display:none}
+    /* A faixa de marcas rola mesmo com o "remover animações" do
+       celular ligado: parada e quebrada em várias linhas ela perde
+       o sentido, e foi assim que ela apareceu no aparelho da loja.
+       Ela continua pausando com o dedo encostado ou com foco numa
+       marca; só o pulso neon fica de fora. */
     .marcas-janela:hover .marca{animation:none}
   }
 
@@ -1525,6 +1532,59 @@
       irParaMensagem("garantia");
     });
   }
+
+  /* Faixa de marcas rolando: a janela é uma área rolável de verdade
+     (dá pra arrastar com o dedo e alcançar qualquer marca) e este
+     laço avança a rolagem sozinho, voltando um grupo quando chega
+     na cópia duplicada — a volta não tem emenda. Rola também com o
+     "remover animações" do celular ligado, como a loja pediu.
+     Pausa com dedo/mouse encostado, com o mouse sobre a faixa ou
+     com foco numa marca, pra dar pra tocar/clicar na certa sem
+     caçar alvo em movimento. */
+  var janelaMarcas = document.querySelector(".marcas-janela");
+  if (janelaMarcas && window.requestAnimationFrame) {
+    var faixaPausada = false, faixaUltimo = null, faixaPosicao = 0;
+    function pausarFaixa() { faixaPausada = true; }
+    function retomarFaixa() {
+      faixaPausada = false;
+      faixaUltimo = null;
+      faixaPosicao = janelaMarcas.scrollLeft;
+    }
+    janelaMarcas.addEventListener("pointerdown", pausarFaixa);
+    janelaMarcas.addEventListener("pointerup", retomarFaixa);
+    janelaMarcas.addEventListener("pointercancel", retomarFaixa);
+    janelaMarcas.addEventListener("focusin", pausarFaixa);
+    janelaMarcas.addEventListener("focusout", retomarFaixa);
+    janelaMarcas.addEventListener("scroll", function () {
+      if (faixaPausada) faixaPosicao = janelaMarcas.scrollLeft;
+    });
+    if (window.matchMedia &&
+        window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+      janelaMarcas.addEventListener("mouseenter", pausarFaixa);
+      janelaMarcas.addEventListener("mouseleave", retomarFaixa);
+    }
+    function passoFaixa(agora) {
+      requestAnimationFrame(passoFaixa);
+      if (faixaPausada) { faixaUltimo = null; return; }
+      if (faixaUltimo === null) {
+        faixaUltimo = agora;
+        faixaPosicao = janelaMarcas.scrollLeft;
+        return;
+      }
+      var grupo = janelaMarcas.querySelector(".marcas-grupo");
+      var largura = grupo ? grupo.offsetWidth : 0;
+      if (!largura) return;
+      /* um grupo inteiro em ~42 segundos, ritmo e sentido da faixa
+         antiga: as marcas andam pra direita, então a rolagem
+         diminui e, ao chegar no começo, volta um grupo (a cópia
+         duplicada mostra a mesma coisa, sem emenda) */
+      faixaPosicao -= (largura / 42) * ((agora - faixaUltimo) / 1000);
+      faixaUltimo = agora;
+      if (faixaPosicao <= 0) faixaPosicao += largura;
+      janelaMarcas.scrollLeft = faixaPosicao;
+    }
+    requestAnimationFrame(passoFaixa);
+  }
   montarMensagem();
 
   /* Painel embutido: o admin.html vai dentro deste arquivo, então o
@@ -1544,6 +1604,14 @@
         if (fontes) {
           html = html.replace("/*__FONTES__*/", function () { return fontes.textContent; });
         }
+        /* O painel abre como blob:... e não tem endereço próprio, então
+           os links "Ver o site" e "Voltar para o site" do painel
+           (href="index.html") não resolvem a partir dele. Aponta os
+           dois para o endereço desta página. */
+        var enderecoSite = location.href.split("#")[0];
+        html = html.replace(/href="index\.html"/g, function () {
+          return 'href="' + enderecoSite.replace(/"/g, "%22") + '"';
+        });
         var url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
         var janela = window.open(url, "_blank");
         if (!janela) location.href = url;

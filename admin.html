@@ -204,6 +204,28 @@
   @media (max-width:640px){.grade-2{grid-template-columns:1fr}}
   .foto-previa{width:92px;height:92px;object-fit:cover;border-radius:14px;
     border:1px solid var(--line);margin-top:8px;background:var(--surface-2)}
+  /* enviar foto do aparelho (celular ou computador) */
+  .foto-caixa{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;
+    margin-top:6px;padding:14px;border:1.5px dashed var(--line);
+    border-radius:14px;background:var(--bg)}
+  .foto-caixa.arrastando{border-color:var(--blue);background:var(--blue-soft)}
+  .foto-caixa .foto-previa{margin-top:0;width:104px;height:104px;flex:none}
+  .foto-vazia{width:104px;height:104px;flex:none;display:grid;place-items:center;
+    align-content:center;gap:4px;text-align:center;padding:8px;
+    color:var(--ink-soft);background:var(--surface-2);
+    border:1px solid var(--line);border-radius:14px;
+    font-size:.85rem;font-weight:600}
+  .foto-vazia svg{width:30px;height:30px;color:var(--blue)}
+  .foto-acoes{flex:1;min-width:min(100%,230px);display:grid;gap:9px;
+    justify-items:start}
+  .foto-status{margin:0;font-weight:600}
+  .foto-acoes .ajuda{margin:0}
+  .foto-botoes{display:flex;gap:9px;flex-wrap:wrap}
+  .foto-link{margin-top:10px}
+  .foto-link summary{cursor:pointer;font-weight:600;color:var(--blue);
+    font-size:.94rem;padding:4px 0}
+  .arquivo-oculto{position:absolute;width:1px;height:1px;opacity:0;
+    overflow:hidden;pointer-events:none}
   .avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;
     border:2px solid var(--line);background:var(--blue-soft);color:var(--blue);
     display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;
@@ -416,7 +438,7 @@ function fotoDoBanco(url) {
 }
 
 /* O painel comeca direto: a chave publica ja esta embutida acima. */
-var ICONES = {"grid": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>", "type": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 6V4h14v2\"/><path d=\"M12 4v16\"/><path d=\"M9 20h6\"/></svg>", "users": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5\"/><path d=\"M16 5.2a3.5 3.5 0 0 1 0 5.9\"/><path d=\"M17.5 15.3c2 .6 3.5 2.2 4 4.7\"/></svg>", "award": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"5.5\"/><path d=\"M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5\"/></svg>", "phone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z\"/></svg>", "eye": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "out": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3\"/><path d=\"M16 17l5-5-5-5\"/><path d=\"M21 12H9\"/></svg>", "search": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4.6-4.6\"/></svg>", "refresh": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 12a8 8 0 1 1-2.3-5.6\"/><path d=\"M20 3v4h-4\"/></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m4.5 12.5 5 5 10-11\"/></svg>", "alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v9\"/><circle cx=\"12\" cy=\"17.5\" r=\".5\" fill=\"currentColor\"/><path d=\"M10.3 3.6 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z\"/></svg>", "clock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3.5 2\"/></svg>", "pin": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.8\"/></svg>", "mail": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6\"/></svg>", "chat": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-5.2A8 8 0 1 1 21 12z\"/></svg>", "db": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13\"/><path d=\"M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/></svg>"};
+var ICONES = {"grid": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>", "type": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 6V4h14v2\"/><path d=\"M12 4v16\"/><path d=\"M9 20h6\"/></svg>", "users": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5\"/><path d=\"M16 5.2a3.5 3.5 0 0 1 0 5.9\"/><path d=\"M17.5 15.3c2 .6 3.5 2.2 4 4.7\"/></svg>", "award": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"5.5\"/><path d=\"M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5\"/></svg>", "phone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z\"/></svg>", "eye": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "out": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3\"/><path d=\"M16 17l5-5-5-5\"/><path d=\"M21 12H9\"/></svg>", "search": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4.6-4.6\"/></svg>", "refresh": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 12a8 8 0 1 1-2.3-5.6\"/><path d=\"M20 3v4h-4\"/></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m4.5 12.5 5 5 10-11\"/></svg>", "alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v9\"/><circle cx=\"12\" cy=\"17.5\" r=\".5\" fill=\"currentColor\"/><path d=\"M10.3 3.6 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z\"/></svg>", "clock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3.5 2\"/></svg>", "pin": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.8\"/></svg>", "mail": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6\"/></svg>", "chat": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-5.2A8 8 0 1 1 21 12z\"/></svg>", "db": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13\"/><path d=\"M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/></svg>", "camera": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/></svg>", "upload": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M12 3v12\"/></svg>"};
 function iniciarPainel() {
   "use strict";
   var cfg = window.MODEL_SUPABASE || {};
@@ -766,7 +788,7 @@ function iniciarPainel() {
   var SECOES = {
     resumo: ["Visão geral", "Como está o conteúdo do site agora."],
     textos: ["Textos", "Títulos e textos de cada seção da página inicial, com prévia ao vivo."],
-    equipe: ["Equipe", "Quem aparece no carrossel da equipe: nome, função e foto."],
+    equipe: ["Equipe", "Quem aparece no carrossel da equipe: nome, função e foto — a foto pode ser enviada direto do celular ou do computador."],
     marcas: ["Marcas autorizadas", "A faixa de marcas atendidas em garantia no site."],
     contatos: ["Contatos", "WhatsApp, telefone, endereço e horários exibidos no site."]
   };
@@ -1048,6 +1070,78 @@ function iniciarPainel() {
     });
   }
 
+  /* ---------- foto do aparelho ----------
+     A foto escolhida no celular/computador e reduzida aqui mesmo
+     (lado maior de ate 900px, JPEG) e guardada no banco junto da
+     pessoa, no campo photo_url. Assim nao precisa de link externo
+     nem de pasta de arquivos: salvou a pessoa, a foto vai junto e
+     o site mostra. */
+  function prepararFoto(arquivoFoto) {
+    if (!arquivoFoto) {
+      return Promise.reject(new Error("Nenhuma foto escolhida."));
+    }
+    if (arquivoFoto.type && arquivoFoto.type.indexOf("image/") !== 0) {
+      return Promise.reject(new Error(
+        "Esse arquivo não é uma imagem. Escolha uma foto JPG, PNG ou WebP."));
+    }
+    if (arquivoFoto.size > 30 * 1024 * 1024) {
+      return Promise.reject(new Error(
+        "Essa foto é grande demais (mais de 30 MB). Escolha outra."));
+    }
+    function desenhar(fonte, largura, altura) {
+      if (!largura || !altura) {
+        throw new Error("Não consegui ler essa foto. Tente uma imagem JPG ou PNG.");
+      }
+      var tentativas = [[900, 0.85], [720, 0.74], [600, 0.66]];
+      var dados = "";
+      for (var i = 0; i < tentativas.length; i++) {
+        var escala = Math.min(1, tentativas[i][0] / Math.max(largura, altura));
+        var tela = document.createElement("canvas");
+        tela.width = Math.max(1, Math.round(largura * escala));
+        tela.height = Math.max(1, Math.round(altura * escala));
+        var ctx = tela.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, tela.width, tela.height);
+        ctx.drawImage(fonte, 0, 0, tela.width, tela.height);
+        dados = tela.toDataURL("image/jpeg", tentativas[i][1]);
+        if (dados.length <= 560000) break;
+      }
+      return dados;
+    }
+    function viaImagem() {
+      return new Promise(function (resolve, reject) {
+        var url = URL.createObjectURL(arquivoFoto);
+        var img = new Image();
+        img.onload = function () {
+          try { resolve(desenhar(img, img.naturalWidth, img.naturalHeight)); }
+          catch (e) { reject(e); }
+          URL.revokeObjectURL(url);
+        };
+        img.onerror = function () {
+          URL.revokeObjectURL(url);
+          reject(new Error(
+            "Não consegui ler essa foto. Tente uma imagem JPG ou PNG."));
+        };
+        img.src = url;
+      });
+    }
+    if (window.createImageBitmap) {
+      var promessa = null;
+      try {
+        /* from-image: foto de celular em pe nao entra deitada */
+        promessa = createImageBitmap(arquivoFoto, { imageOrientation: "from-image" });
+      } catch (e) { promessa = null; }
+      if (promessa && promessa.then) {
+        return promessa.then(function (bitmap) {
+          var dados = desenhar(bitmap, bitmap.width, bitmap.height);
+          if (bitmap.close) bitmap.close();
+          return dados;
+        }).catch(function () { return viaImagem(); });
+      }
+    }
+    return viaImagem();
+  }
+
   /* ---------- equipe ---------- */
   function desenharEquipe() {
     var secao = $("aba-equipe");
@@ -1083,19 +1177,68 @@ function iniciarPainel() {
     card.appendChild(grade);
     var fBio = campo("Bio (opcional)", membro.bio, { area: true });
     card.appendChild(fBio);
-    var fFoto = campo("Foto (link ou caminho)", membro.photo_url, {
-      placeholder: "embutida:sabrina.png ou https://…",
-      ajuda: "As fotos da Sabrina e da Pamela já estão embutidas nos arquivos do site (embutida:sabrina.png e embutida:pamela.png). Para outra pessoa, cole o link de uma imagem na internet."
-    });
-    card.appendChild(fFoto);
+    /* Foto: enviar do aparelho (galeria do celular ou arquivos do
+       computador) e o caminho principal; link fica como alternativa.
+       fotoValor guarda o que vai para o banco ao salvar a pessoa. */
+    var fotoValor = membro.photo_url || "";
+    card.appendChild(el("label", null, "Foto do colaborador"));
+    var fotoCaixa = el("div", "foto-caixa");
     var previa = el("img", "foto-previa");
     previa.alt = "";
+    var fotoVazia = el("div", "foto-vazia");
+    fotoVazia.innerHTML = ICONES.camera + "<span>Sem foto</span>";
+    var fotoAcoes = el("div", "foto-acoes");
+    var fotoStatus = el("p", "foto-status");
+    var fotoBotoes = el("div", "foto-botoes");
+    var btnEnviarFoto = el("button", "btn btn-pequeno");
+    btnEnviarFoto.type = "button";
+    btnEnviarFoto.innerHTML = ICONES.upload +
+      "<span>Enviar foto do aparelho</span>";
+    var btnRemoverFoto = el("button", "btn btn-perigo btn-pequeno",
+      "Remover foto");
+    btnRemoverFoto.type = "button";
+    var arquivoFoto = document.createElement("input");
+    arquivoFoto.type = "file";
+    arquivoFoto.accept = "image/jpeg,image/png,image/webp,image/gif";
+    arquivoFoto.className = "arquivo-oculto";
+    arquivoFoto.setAttribute("aria-label", "Escolher foto do colaborador");
+    fotoBotoes.appendChild(btnEnviarFoto);
+    fotoBotoes.appendChild(btnRemoverFoto);
+    fotoAcoes.appendChild(fotoStatus);
+    fotoAcoes.appendChild(el("p", "ajuda",
+      "Escolha uma foto da galeria do celular ou dos arquivos do " +
+      "computador (no computador, também pode arrastar a foto para " +
+      "esta caixa). Ela é reduzida automaticamente; depois toque " +
+      "em “Salvar pessoa” para publicar no site."));
+    fotoAcoes.appendChild(fotoBotoes);
+    fotoAcoes.appendChild(arquivoFoto);
+    fotoCaixa.appendChild(previa);
+    fotoCaixa.appendChild(fotoVazia);
+    fotoCaixa.appendChild(fotoAcoes);
+    card.appendChild(fotoCaixa);
+    var detalhesLink = el("details", "foto-link");
+    detalhesLink.appendChild(el("summary", null, "Ou usar um link de imagem"));
+    var fFoto = campo("Link ou caminho da foto",
+      /^data:/i.test(fotoValor) ? "" : fotoValor, {
+        placeholder: "https://… ou embutida:sabrina.png",
+        ajuda: "As fotos da Sabrina e da Pamela já vêm no site " +
+          "(embutida:sabrina.png e embutida:pamela.png)."
+      });
+    detalhesLink.appendChild(fFoto);
+    card.appendChild(detalhesLink);
     function atualizarPrevia() {
-      var resolvida = fotoDoBanco(fFoto.input.value);
+      var resolvida = fotoDoBanco(fotoValor);
       previa.style.display = resolvida ? "" : "none";
+      fotoVazia.style.display = resolvida ? "none" : "";
       if (resolvida) previa.src = resolvida;
+      btnRemoverFoto.style.display = fotoValor ? "" : "none";
+      fotoStatus.textContent = !fotoValor ? "Nenhuma foto ainda."
+        : /^data:/i.test(fotoValor) ? "Foto enviada pelo painel."
+        : /^embutida:/i.test(fotoValor) ? "Foto que já vem no site."
+        : "Foto por link.";
       avatar.textContent = "";
-      avatar.style.backgroundImage = resolvida ? "url(" + resolvida + ")" : "";
+      avatar.style.backgroundImage = resolvida
+        ? 'url("' + resolvida.replace(/"/g, "%22") + '")' : "";
       avatar.style.backgroundSize = "cover";
       avatar.style.backgroundPosition = "center";
       if (!resolvida) {
@@ -1105,9 +1248,61 @@ function iniciarPainel() {
     fNome.input.addEventListener("input", atualizarPrevia);
     previa.addEventListener("error", function () {
       previa.style.display = "none";
+      fotoVazia.style.display = "";
+      fotoStatus.textContent =
+        "Não carregou essa foto. Confira o link ou envie do aparelho.";
     });
-    fFoto.input.addEventListener("input", atualizarPrevia);
-    card.appendChild(previa);
+    fFoto.input.addEventListener("input", function () {
+      fotoValor = fFoto.input.value.trim();
+      atualizarPrevia();
+    });
+    function processarFoto(arquivo) {
+      if (!arquivo) return;
+      var rotuloBotao = btnEnviarFoto.querySelector("span");
+      btnEnviarFoto.disabled = true;
+      if (rotuloBotao) rotuloBotao.textContent = "Preparando foto…";
+      prepararFoto(arquivo).then(function (dados) {
+        fotoValor = dados;
+        fFoto.input.value = "";
+        atualizarPrevia();
+        marcarAlterado(card);
+        toast("Foto pronta. Toque em “Salvar pessoa” para publicar.");
+      }).catch(function (e) {
+        toast(e.message, true);
+      }).then(function () {
+        btnEnviarFoto.disabled = false;
+        if (rotuloBotao) rotuloBotao.textContent = "Enviar foto do aparelho";
+      });
+    }
+    btnEnviarFoto.addEventListener("click", function () {
+      arquivoFoto.click();
+    });
+    arquivoFoto.addEventListener("change", function () {
+      var arquivo = arquivoFoto.files && arquivoFoto.files[0];
+      arquivoFoto.value = "";
+      processarFoto(arquivo);
+    });
+    fotoCaixa.addEventListener("dragover", function (ev) {
+      ev.preventDefault();
+      fotoCaixa.classList.add("arrastando");
+    });
+    fotoCaixa.addEventListener("dragleave", function () {
+      fotoCaixa.classList.remove("arrastando");
+    });
+    fotoCaixa.addEventListener("drop", function (ev) {
+      ev.preventDefault();
+      fotoCaixa.classList.remove("arrastando");
+      var arquivo = ev.dataTransfer && ev.dataTransfer.files &&
+        ev.dataTransfer.files[0];
+      processarFoto(arquivo);
+    });
+    btnRemoverFoto.addEventListener("click", function () {
+      fotoValor = "";
+      fFoto.input.value = "";
+      atualizarPrevia();
+      marcarAlterado(card);
+      toast("Foto removida. Toque em “Salvar pessoa” para confirmar.");
+    });
     atualizarPrevia();
     var grade2 = el("div", "grade-2");
     var fWhats = campo("WhatsApp (opcional)", membro.whatsapp);
@@ -1142,7 +1337,7 @@ function iniciarPainel() {
         name: nome,
         role: fFuncao.input.value.trim() || null,
         bio: fBio.input.value.trim() || null,
-        photo_url: fFoto.input.value.trim() || null,
+        photo_url: fotoValor || null,
         whatsapp: fWhats.input.value.trim() || null,
         email: fEmail.input.value.trim() || null,
         phone: fTel.input.value.trim() || null,

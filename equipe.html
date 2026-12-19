@@ -517,19 +517,15 @@
     transition:opacity .2s ease;
   }
   .credito-criador:hover{opacity:1}
-  /* Logo AM do "Desenvolvido por": meio transparente, com neon na cor
-     do site (--blue). O filtro gira o neon verde da imagem para o azul
-     do site e o brilho em volta completa o efeito; ao passar o mouse
-     (ou focar) a logo volta a ficar inteira. */
+  /* Logo AM do "Desenvolvido por": meio transparente e sem neon em
+     repouso. O neon na cor do site (--blue) só aparece ao passar o
+     mouse (ou focar pelo teclado): o filtro gira o neon verde da
+     imagem para o azul do site e o brilho em volta completa o efeito. */
   .credito-criador .logo-criador{
     display:inline-flex; align-items:center; background:#000;
-    border:1px solid var(--blue); border-radius:9px; padding:3px 6px;
-    text-decoration:none; transition:box-shadow .25s ease;
-    box-shadow:0 0 6px color-mix(in srgb, var(--blue) 85%, transparent),
-               0 0 16px color-mix(in srgb, var(--blue) 55%, transparent),
-               0 0 30px color-mix(in srgb, var(--blue) 30%, transparent),
-               inset 0 0 10px color-mix(in srgb, var(--blue) 35%, transparent);
-    animation:neon-criador 2.8s ease-in-out infinite alternate;
+    border:1px solid transparent; border-radius:9px; padding:3px 6px;
+    text-decoration:none; box-shadow:none;
+    transition:box-shadow .25s ease, border-color .25s ease;
   }
   @keyframes neon-criador{
     from{box-shadow:0 0 5px color-mix(in srgb, var(--blue) 75%, transparent),
@@ -543,22 +539,28 @@
   }
   .credito-criador .logo-criador:hover,
   .credito-criador .logo-criador:focus-visible{
-    animation:none;
+    border-color:var(--blue);
     box-shadow:0 0 8px color-mix(in srgb, var(--blue) 100%, transparent),
                0 0 22px color-mix(in srgb, var(--blue) 75%, transparent),
                0 0 44px color-mix(in srgb, var(--blue) 45%, transparent),
                inset 0 0 12px color-mix(in srgb, var(--blue) 45%, transparent);
+    animation:neon-criador 2.8s ease-in-out infinite alternate;
   }
   .credito-criador .logo-criador:focus-visible{outline:3px solid color-mix(in srgb, var(--blue) 55%, transparent); outline-offset:2px}
   .credito-criador img{
     width:auto; height:38px; object-fit:contain; display:block;
-    opacity:.55; transition:opacity .25s ease;
-    filter:hue-rotate(125deg) saturate(1.15) drop-shadow(0 0 5px rgba(75,147,232,.85));
+    opacity:.55; transition:opacity .25s ease, filter .25s ease;
+    /* sem neon em repouso: apaga a cor das bordas da imagem */
+    filter:grayscale(1);
   }
   .credito-criador .logo-criador:hover img,
-  .credito-criador .logo-criador:focus-visible img{opacity:1}
+  .credito-criador .logo-criador:focus-visible img{
+    opacity:1;
+    filter:hue-rotate(125deg) saturate(1.15) drop-shadow(0 0 5px rgba(75,147,232,.85));
+  }
   @media (prefers-reduced-motion: reduce){
-    .credito-criador .logo-criador{animation:none}
+    .credito-criador .logo-criador:hover,
+    .credito-criador .logo-criador:focus-visible{animation:none}
   }
 
   /* WhatsApp flutuante (celular) */

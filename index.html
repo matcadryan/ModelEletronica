@@ -150,9 +150,20 @@
   }
   /* títulos do menu em maiúsculas (fonte um pouco menor para caber) */
   nav a.nav-link{
-    text-transform:uppercase; letter-spacing:.02em; font-size:.88rem; padding:10px 6px;
+    text-transform:uppercase; letter-spacing:.02em; font-size:.88rem; padding:10px 5px;
   }
   nav a:hover{background:#e9eef5}
+  /* botão HOME: primeiro item do menu, ao lado de Componentes,
+     volta para o topo da página */
+  nav a.nav-home{
+    background:#1f6fd6; color:#fff; border-radius:999px;
+    padding:8px 14px; min-height:40px; font-weight:700; gap:7px;
+  }
+  nav a.nav-home svg{width:16px; height:16px; flex:none}
+  nav a.nav-home:hover{background:#1859ad}
+  nav a.nav-home:focus-visible{outline:3px solid #1f6fd6; outline-offset:2px}
+  /* HOME/brand levam ao topo de verdade (sem ficar sob o menu fixo) */
+  #inicio{scroll-margin-top:90px}
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:9px;
     min-height:48px; padding:12px 22px; border-radius:12px; border:0; cursor:pointer;
@@ -466,6 +477,32 @@
   body:not(.pagina-colaboradores) #equipe{display:none}
   body.pagina-colaboradores main > *:not(#equipe){display:none}
   body.pagina-colaboradores #equipe{padding:44px 0 64px; min-height:60vh}
+  /* Equipe oculta no painel (team_visible=false): quem abre a
+     página da equipe (#colaboradores) vê o aviso de manutenção
+     no lugar dos cartões. A classe equipe-oculta no <body> é
+     colocada pelo script que lê o interruptor do banco. */
+  #equipe-manutencao{display:none}
+  body.pagina-colaboradores.equipe-oculta #equipe{display:none}
+  body.pagina-colaboradores.equipe-oculta #equipe-manutencao{
+    display:block; padding:56px 0 72px; min-height:60vh;
+  }
+  .manutencao-cartao{
+    max-width:620px; margin:0 auto; text-align:center;
+    background:var(--surface); border:1px solid var(--line);
+    border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:44px 32px; display:flex; flex-direction:column;
+    align-items:center; gap:14px;
+  }
+  .manutencao-icone{
+    width:72px; height:72px; border-radius:50%;
+    background:var(--blue-soft); color:var(--blue);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .manutencao-icone svg{width:34px; height:34px}
+  .manutencao-cartao h2{font-size:clamp(2rem,5vw,2.7rem); font-weight:700; text-transform:uppercase}
+  .manutencao-cartao p{color:var(--ink-soft); margin:0; max-width:460px}
+  .manutencao-cartao .btn{margin-top:8px}
+  @media (max-width:560px){ .manutencao-cartao{padding:34px 22px} }
   body.pagina-colaboradores .equipe-carrossel{overflow:visible; padding:0; margin:0}
   body.pagina-colaboradores .equipe-grade{flex-wrap:wrap; transform:none !important}
   body.pagina-colaboradores .equipe-seta{display:none}
@@ -566,6 +603,28 @@
     .colaborador-info h3{font-size:1.08rem}
     .colaborador-info .funcao{font-size:.74rem}
   }
+  /* balão "Conheça nossa equipe" acima dos contatos (página
+     inicial): leva para a página separada da equipe
+     (#colaboradores). A pontinha aponta para baixo, para a
+     seção de contato logo abaixo dele. */
+  .balao-equipe{
+    position:relative; display:inline-flex; align-items:center; gap:10px;
+    max-width:100%; background:#1f6fd6; color:#fff; text-decoration:none;
+    font-weight:700; font-size:1.08rem; line-height:1.25;
+    padding:13px 22px; border-radius:999px; margin-bottom:26px;
+    box-shadow:0 12px 26px rgba(31,111,214,.32);
+  }
+  .balao-equipe::after{
+    content:""; position:absolute; left:40px; bottom:-7px;
+    width:18px; height:18px; background:#1f6fd6;
+    transform:rotate(45deg); border-radius:3px;
+  }
+  .balao-equipe svg{width:22px; height:22px; flex:none}
+  .balao-equipe .seta{font-weight:700}
+  .balao-equipe:hover{background:#1859ad}
+  .balao-equipe:hover::after{background:#1859ad}
+  .balao-equipe:focus-visible{outline:3px solid #1f6fd6; outline-offset:3px}
+
   /* ---------- contato ---------- */
   .contato-grid{display:grid; grid-template-columns:minmax(0,380px) minmax(0,1fr); gap:22px; align-items:stretch; padding-bottom:64px}
   .contato-card{
@@ -696,8 +755,8 @@
     .duvidas{max-width:none}
     .contato-grid{grid-template-columns:minmax(0,440px) minmax(0,1fr)}
   }
-  @media (max-width:1120px){
-    nav a.nav-link{display:none}
+  @media (max-width:1180px){
+    nav a.nav-link:not(.nav-home){display:none}
   }
   @media (max-width:880px){
     .hero-inner{padding:40px 0 40px}
@@ -736,9 +795,14 @@
     .topbar{gap:10px}
     .brand{gap:9px}
     .brand img{width:46px; height:46px}
-    .brand-name{font-size:1.12rem; line-height:1; white-space:normal; display:block; max-width:142px}
+    .brand-name{font-size:.98rem; line-height:1; white-space:nowrap; display:block}
     .brand-sub{display:none}
-    nav .btn{padding:10px 13px; font-size:.94rem; margin-left:0}
+    .brand img{width:38px; height:38px}
+    nav{gap:6px}
+    nav a.nav-home{padding:7px 10px; min-height:38px; font-size:.8rem}
+    nav a.nav-home svg{display:none}
+    nav .btn{padding:9px 11px; font-size:.88rem; margin-left:0; gap:7px}
+    nav .btn svg{width:18px; height:18px}
     .mensagem{padding:24px 20px}
     .garantia{padding:26px 20px; gap:26px}
     .garantia-lista{padding:20px}
@@ -942,6 +1006,7 @@
       </span>
     </a>
     <nav aria-label="Seções da página">
+        <a class="nav-link nav-home" href="#inicio" aria-label="Home — voltar para o topo da página"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>Home</a>
       <a class="nav-link" href="#componentes">Componentes</a>
       <a class="nav-link" href="#assistencia">Assistência técnica</a>
       <a class="nav-link" href="#como-funciona">Como funciona</a>
@@ -1158,7 +1223,7 @@
           </div>
           <h2 id="titulo-garantias" data-db="garantias/main.title">Garantias das marcas autorizadas</h2>
           <p data-db="garantias/main.body">A Model Eletrônica atende as garantias das marcas para as quais é assistência autorizada. Se o seu aparelho apresentou defeito dentro do prazo de garantia do fabricante, chame no WhatsApp informando a marca e o modelo para confirmar o atendimento antes de levar o aparelho até a loja.</p>
-          <a class="btn btn-whats" href="https://wa.me/5542999990003?text=Ol%C3%A1%21%20Preciso%20acionar%20a%20garantia%20da%20marca%20do%20meu%20aparelho.%20A%20Model%20Eletr%C3%B4nica%20%C3%A9%20autorizada%20dessa%20marca%3F%20Podem%20me%20orientar%3F" target="_blank" rel="noopener">
+          <a class="btn btn-whats" href="#mensagem" data-assunto="garantia">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
             Acionar garantia da marca no WhatsApp
           </a>
@@ -1352,10 +1417,26 @@
     </div>
   </section>
 
+  <!-- Aviso de manutenção: aparece só na página da equipe
+       (#colaboradores) quando ela está oculta no painel -->
+  <section class="bloco" id="equipe-manutencao" aria-labelledby="titulo-manutencao">
+    <div class="wrap">
+      <div class="manutencao-cartao">
+        <span class="manutencao-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>
+        </span>
+        <h2 id="titulo-manutencao">Página em manutenção</h2>
+        <p>A página da nossa equipe está em manutenção no momento. Volte em breve para conhecer quem atende você na Model Eletrônica.</p>
+        <a class="btn btn-blue" href="#inicio">Voltar para a página inicial</a>
+      </div>
+    </div>
+  </section>
+
   <!-- Contato -->
   <section class="bloco" id="contato">
     <div class="wrap">
-      <div class="bloco-head">
+      <a class="balao-equipe" href="#colaboradores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.2c2.6.2 4.4 1.9 5 4.8"/></svg>Conheça nossa equipe <span class="seta" aria-hidden="true">&rarr;</span></a>
+        <div class="bloco-head">
         <div class="regua"></div>
         <h2 data-db="contato/main.title">Contato e localização</h2>
       </div>
@@ -2276,6 +2357,9 @@ window.MODEL_SUPABASE = {
           !/^(false|0|nao|não|oculto|hidden)$/i.test(s.team_visible);
         var estavaOculta = secaoEquipe.hidden;
         secaoEquipe.hidden = !mostrarEquipe;
+        /* oculta no painel: a página da equipe mostra o aviso
+           de manutenção (classe equipe-oculta no <body>) */
+        document.body.classList.toggle("equipe-oculta", !mostrarEquipe);
         if (!mostrarEquipe && window.__equipeCarrosselParar) {
           window.__equipeCarrosselParar();
         }

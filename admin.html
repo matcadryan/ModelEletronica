@@ -3,7 +3,7 @@
   Model Eletronica — painel de administracao (admin.html)
   Arquivo sozinho: logo, fotos da equipe e chave publica do banco
   vao embutidas aqui dentro, sem depender da pasta assets/. Fica
-  ao lado do index.html e do equipe.html no site publicado.
+  ao lado do index.html no site publicado.
   Edita o banco Supabase (projeto model-eletronica): textos, equipe,
   marcas autorizadas e contatos. Login: model947.
 -->
@@ -162,8 +162,8 @@
           <strong>Project Settings → API Keys</strong> e copie a chave
           <strong>publishable</strong> (começa com <code>sb_publishable_</code>).
           Cole abaixo: ela vale só nesta sessão do painel.</p>
-          <p>A chave pública já vai embutida nos três arquivos do site
-          (index.html, equipe.html e admin.html); este aviso só aparece
+          <p>A chave pública já vai embutida nos dois arquivos do site
+          (index.html e admin.html); este aviso só aparece
           se ela for removida do arquivo. Nunca use a chave
           <strong>secret</strong>.</p>
         </div>
@@ -220,7 +220,7 @@
 
 <script>
 /* Ligacao com o banco (Supabase), embutida neste arquivo:
-   os tres arquivos do site (index.html, equipe.html e admin.html)
+   os dois arquivos do site (index.html e admin.html)
    funcionam sozinhos, lado a lado, sem a pasta assets/.
    A chave abaixo e a publica (publishable), feita para ficar no
    site; a protecao vem das regras do banco (leitura publica so do
@@ -299,7 +299,7 @@ function iniciarPainel() {
     { section:"duvidas", key:"faq-3", rotulo:"Dúvida 3",
       title:"Como aciono a garantia da marca?",
       body:"A Model Eletrônica atende as garantias das marcas para as quais é autorizada. Chame no WhatsApp (42) 99999-0003 informando a marca e o modelo do aparelho, com a nota fiscal em mãos, e descreva o defeito para confirmar o atendimento." },
-    { section:"equipe", key:"main", rotulo:"Nossa equipe (chamada e página da equipe)",
+    { section:"equipe", key:"main", rotulo:"Nossa equipe (seção da página inicial)",
       title:"Nossa equipe",
       body:"Conheça quem atende você na Model Eletrônica — no balcão, na assistência técnica e nas garantias das marcas autorizadas." },
     { section:"contato", key:"main", rotulo:"Contato e localização (título)",
@@ -797,7 +797,7 @@ function iniciarPainel() {
     var card = el("div", "card");
     card.appendChild(el("h2", null, "Contatos e configurações"));
     card.appendChild(el("p", "ref",
-      "Valem para a página inicial, a página da equipe e o rodapé."));
+      "Valem para a página inicial e o rodapé."));
     var campos = {};
     CONTATOS.forEach(function (c) {
       var linha = dados.contatos.filter(function (l) { return l.key === c.key; })[0];

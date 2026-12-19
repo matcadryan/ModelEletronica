@@ -1,0 +1,900 @@
+<!doctype html>
+<!--
+  Model Eletrônica — painel de administração (admin.html)
+  Fica ao lado do index.html no site publicado; na prévia do Muse
+  mora em assets/ e o script abaixo ajusta os caminhos sozinho.
+  Edita o banco Supabase (projeto model-eletronica): textos, equipe,
+  marcas autorizadas e contatos. Login: model947.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Painel · Model Eletrônica</title>
+<script>
+  (function () {
+    var emAssets = /\/assets\/[^/]*$/.test(location.pathname);
+    if (emAssets) {
+      var base = document.createElement("base");
+      base.href = "../";
+      document.head.appendChild(base);
+    }
+    var icone = document.createElement("link");
+    icone.rel = "icon";
+    icone.type = "image/png";
+    icone.href = new URL(emAssets ? "logo-globo.png" : "assets/logo-globo.png",
+                         location.href).href;
+    document.head.appendChild(icone);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f5f8; --surface:#ffffff; --surface-2:#e9eef5;
+    --ink:#2b3038; --ink-soft:#59626f; --line:#d8dfe9;
+    --blue:#1f6fd6; --blue-dark:#1756ab; --blue-soft:#e3edfb;
+    --graphite:#2e333b; --ok:#178a44; --erro:#c0392b;
+    --radius:14px; --shadow:0 10px 28px rgba(30,45,70,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#16191e; --surface:#20242b; --surface-2:#262c35;
+      --ink:#eef1f6; --ink-soft:#a9b2c0; --line:#333b47;
+      --blue:#4b93e8; --blue-dark:#6aa9ef; --blue-soft:#22344d;
+      --graphite:#1d2128; --ok:#3ecf72; --erro:#ff7a6b;
+      --shadow:0 10px 28px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box}
+  html{overflow-x:clip}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3{font-family:"Barlow Condensed","Barlow",sans-serif;line-height:1.1;margin:0}
+  a{color:var(--blue)}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;
+    font:inherit;font-weight:600;border-radius:10px;padding:11px 18px;
+    background:var(--blue);color:#fff;text-decoration:none;
+  }
+  .btn:hover{background:var(--blue-dark)}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .btn-ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+  .btn-ghost:hover{background:var(--blue-soft)}
+  .btn-perigo{background:transparent;color:var(--erro);border:1.5px solid var(--erro)}
+  .btn-perigo:hover{background:var(--erro);color:#fff}
+  .btn-pequeno{padding:8px 13px;font-size:.92rem}
+  label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 5px}
+  label:first-child{margin-top:0}
+  input[type="text"],input[type="password"],input[type="email"],input[type="url"],
+  input[type="tel"],input[type="number"],textarea{
+    width:100%;font:inherit;color:var(--ink);background:var(--surface);
+    border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;
+  }
+  textarea{min-height:84px;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  .ajuda{color:var(--ink-soft);font-size:.9rem;margin:5px 0 0}
+  .check{display:flex;align-items:center;gap:9px;font-weight:600;margin:14px 0 0;cursor:pointer}
+  .check input{width:19px;height:19px;accent-color:var(--blue)}
+
+  /* login */
+  .login-caixa{max-width:440px;margin:9vh auto 40px;padding:0 18px}
+  .login-card{background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;box-shadow:var(--shadow);padding:30px 28px}
+  .login-card img{width:64px;height:64px;object-fit:contain;margin-bottom:12px}
+  .login-card h1{font-size:2rem;text-transform:uppercase}
+  .login-card h1 .azul{color:var(--blue)}
+  .login-card .sub{color:var(--ink-soft);margin:4px 0 20px}
+  .login-card .btn{width:100%;justify-content:center;margin-top:20px;padding:13px}
+  .aviso-chave{background:var(--blue-soft);border-radius:12px;padding:14px 16px;margin-top:18px;font-size:.93rem}
+  .aviso-chave p{margin:0 0 8px}
+  .erro-caixa{display:none;background:rgba(192,57,43,.12);color:var(--erro);
+    border-radius:10px;padding:11px 14px;margin-top:16px;font-weight:600}
+
+  /* painel */
+  header.topo{background:var(--graphite);color:#fff}
+  .topo-inner{display:flex;align-items:center;gap:14px;padding:16px 0;flex-wrap:wrap}
+  .topo img{width:44px;height:44px;object-fit:contain}
+  .topo h1{font-size:1.7rem;text-transform:uppercase;flex:1;min-width:160px}
+  .topo h1 small{display:block;font-family:"Barlow",sans-serif;font-size:.85rem;
+    font-weight:500;text-transform:none;color:#c6cfdb}
+  .topo .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+  .topo .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  nav.abas{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0 4px}
+  .aba{font:inherit;font-weight:700;cursor:pointer;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    padding:9px 18px}
+  .aba[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+  .acoes .espaco{flex:1}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;margin:0 0 16px;box-shadow:0 4px 14px rgba(30,45,70,.06)}
+  .card h2{font-size:1.45rem;text-transform:uppercase}
+  .card .ref{color:var(--ink-soft);font-size:.85rem;margin:2px 0 6px}
+  .card .rodape{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .card .rodape .espaco{flex:1}
+  .selo{font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;
+    background:var(--surface-2);color:var(--ink-soft)}
+  .selo.novo{background:#fdf0d5;color:#8a6100}
+  @media (prefers-color-scheme: dark){.selo.novo{background:#3d3418;color:#f4c95d}}
+  .grade-2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  @media (max-width:640px){.grade-2{grid-template-columns:1fr}}
+  .foto-previa{width:76px;height:76px;object-fit:cover;border-radius:12px;
+    border:1px solid var(--line);margin-top:8px;background:var(--surface-2)}
+  .vazio{color:var(--ink-soft);padding:8px 0 20px}
+  footer{color:var(--ink-soft);font-size:.9rem;padding:26px 0 40px}
+
+  #toast{
+    position:fixed;left:50%;transform:translateX(-50%) translateY(20px);
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:var(--graphite);color:#fff;font-weight:600;border-radius:12px;
+    padding:13px 20px;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;max-width:min(92vw,520px);text-align:center;z-index:50;
+  }
+  #toast.mostra{opacity:1;transform:translateX(-50%) translateY(0)}
+  #toast.erro{background:var(--erro)}
+  @media (prefers-reduced-motion: reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div id="tela-login" class="login-caixa">
+  <div class="login-card">
+    <img src="assets/logo-globo.png" alt="Globo azul e grafite da Model Eletrônica">
+    <h1>Painel <span class="azul">Model Eletrônica</span></h1>
+    <p class="sub">Edite textos, equipe, marcas e contatos do site.</p>
+    <form id="form-login">
+      <label for="login">Login</label>
+      <input type="text" id="login" value="model947" autocomplete="username" required>
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" autocomplete="current-password" required>
+      <div id="bloco-chave" hidden>
+        <div class="aviso-chave">
+          <p><strong>Primeiro uso:</strong> falta a chave pública do banco neste arquivo.</p>
+          <p>No Supabase, abra o projeto <strong>model-eletronica</strong> →
+          <strong>Project Settings → API Keys</strong> e copie a chave
+          <strong>publishable</strong> (começa com <code>sb_publishable_</code>).
+          Cole abaixo: ela vale só nesta sessão do painel.</p>
+          <p>Para os visitantes verem suas edições no site, essa mesma chave
+          precisa ser colada em <code>assets/supabase-config.js</code>, no campo
+          <code>anonKey</code>. Nunca use a chave <strong>secret</strong>.</p>
+        </div>
+        <label for="chave">Chave pública (publishable)</label>
+        <input type="text" id="chave" placeholder="sb_publishable_…" autocomplete="off">
+      </div>
+      <div class="erro-caixa" id="login-erro" role="alert"></div>
+      <button class="btn" type="submit" id="btn-entrar">Entrar</button>
+    </form>
+    <p class="ajuda" style="margin-top:16px"><a href="index.html" id="voltar-site">← Voltar para o site</a></p>
+  </div>
+</div>
+
+<!-- ============ PAINEL ============ -->
+<div id="tela-painel" hidden>
+  <header class="topo">
+    <div class="wrap topo-inner">
+      <img src="assets/logo-globo.png" alt="">
+      <h1>Painel <small id="quem">Model Eletrônica</small></h1>
+      <a class="btn btn-ghost btn-pequeno" href="index.html" id="ver-site" target="_blank" rel="noopener">Ver o site</a>
+      <button class="btn btn-ghost btn-pequeno" id="btn-sair" type="button">Sair</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="abas" role="tablist" aria-label="Seções do painel">
+      <button class="aba" role="tab" data-aba="textos" aria-selected="true">Textos</button>
+      <button class="aba" role="tab" data-aba="equipe" aria-selected="false">Equipe</button>
+      <button class="aba" role="tab" data-aba="marcas" aria-selected="false">Marcas</button>
+      <button class="aba" role="tab" data-aba="contatos" aria-selected="false">Contatos</button>
+    </nav>
+
+    <div class="acoes">
+      <button class="btn btn-ghost btn-pequeno" id="btn-preencher" type="button">
+        Preencher banco com o conteúdo atual do site
+      </button>
+      <span class="espaco"></span>
+      <span class="ajuda" id="estado-banco"></span>
+    </div>
+
+    <section id="aba-textos"></section>
+    <section id="aba-equipe" hidden></section>
+    <section id="aba-marcas" hidden></section>
+    <section id="aba-contatos" hidden></section>
+
+    <footer>
+      As edições salvas aqui aparecem no site para quem abrir a página depois
+      do salvamento. Desmarcar “Publicado” esconde o item do site sem apagar.
+    </footer>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Logos ("assets/..."): se esse caminho não carregar — por exemplo
+   com este arquivo dentro da pasta assets/ — tenta o mesmo arquivo
+   ao lado desta página e uma pasta acima. */
+(function () {
+  var imagens = document.querySelectorAll('img[src^="assets/"]');
+  Array.prototype.forEach.call(imagens, function (img) {
+    var nome = img.getAttribute("src").slice("assets/".length);
+    var tentativas = [
+      new URL(nome, location.href).href,
+      new URL("../assets/" + nome, location.href).href,
+      new URL("assets/" + nome, location.href).href
+    ];
+    var i = 0;
+    function tentar() {
+      while (i < tentativas.length && tentativas[i] === img.src) i++;
+      if (i < tentativas.length) img.src = tentativas[i++];
+    }
+    img.addEventListener("error", tentar);
+    if (img.complete && img.naturalWidth === 0) tentar();
+  });
+})();
+
+/* O painel só começa depois da config do banco carregar. Se
+   "assets/supabase-config.js" não existir (este arquivo dentro da
+   pasta assets/), tenta o mesmo arquivo ao lado desta página. */
+function iniciarPainel() {
+  "use strict";
+  var cfg = window.MODEL_SUPABASE || {};
+  var estado = { chave: cfg.anonKey || "", token: "", refresh: "", timer: null };
+  var dados = { textos: [], equipe: [], marcas: [], contatos: [] };
+
+  /* ---------- conteúdo atual do site (ponto de partida) ---------- */
+  var TEXTOS_PADRAO = [
+    { section:"hero", key:"main", rotulo:"Abertura da página inicial",
+      title:"Componentes eletrônicos e assistência técnica",
+      body:"Vendas de componentes eletrônicos e assistência técnica no centro de Laranjeiras do Sul. Chame no WhatsApp, conte o que você procura ou o que aconteceu com o seu aparelho, e receba a orientação dos próximos passos." },
+    { section:"componentes", key:"main", rotulo:"Componentes",
+      title:"Componentes",
+      body:"Procurando um componente eletrônico específico? Antes de sair de casa, confirme a disponibilidade pelo WhatsApp." },
+    { section:"assistencia", key:"main", rotulo:"Assistência técnica",
+      title:"Assistência técnica",
+      body:"Aparelho com defeito? Descreva o problema pelo WhatsApp para saber como proceder com o atendimento." },
+    { section:"como-funciona", key:"main", rotulo:"Como funciona",
+      title:"Como funciona",
+      body:"Sem complicação: o primeiro contato é pelo WhatsApp, e você já sai da conversa sabendo o próximo passo." },
+    { section:"como-funciona", key:"passo-1", rotulo:"Como funciona · passo 1",
+      title:"Chame no WhatsApp",
+      body:"Toque em qualquer botão desta página ou diga a sua necessidade logo abaixo. O número é o (42) 99999-0003." },
+    { section:"como-funciona", key:"passo-2", rotulo:"Como funciona · passo 2",
+      title:"Descreva o que precisa",
+      body:"Informe qual é o aparelho, a marca e o modelo, e qual defeito ele apresenta." },
+    { section:"como-funciona", key:"passo-3", rotulo:"Como funciona · passo 3",
+      title:"Combine o atendimento",
+      body:"Você recebe a orientação sobre o atendimento e como seguir — e combina a ida até a loja no centro." },
+    { section:"garantias", key:"main", rotulo:"Garantias",
+      title:"Garantias das marcas autorizadas",
+      body:"A Model Eletrônica atende as garantias das marcas para as quais é assistência autorizada. Se o seu aparelho apresentou defeito dentro do prazo de garantia do fabricante, chame no WhatsApp informando a marca e o modelo para confirmar o atendimento antes de levar o aparelho até a loja." },
+    { section:"mensagem", key:"main", rotulo:"Monte sua mensagem",
+      title:"Qual a sua necessidade?",
+      body:"Escolha o assunto, escreva os detalhes e envie direto para o WhatsApp da Model Eletrônica. A mensagem já vai pronta — é só conferir e apertar enviar." },
+    { section:"duvidas", key:"main", rotulo:"Dúvidas frequentes (título)",
+      title:"Dúvidas frequentes", body:"" },
+    { section:"duvidas", key:"faq-1", rotulo:"Dúvida 1",
+      title:"Preciso levar o aparelho para a assistência técnica?",
+      body:"Primeiro descreva o aparelho e o defeito pelo WhatsApp. Pela conversa você recebe a orientação de como proceder e combina a entrega na loja, na Rua Coronel Guilherme de Paula, nº 947 - Centro." },
+    { section:"duvidas", key:"faq-2", rotulo:"Dúvida 2",
+      title:"Quanto custa o serviço?",
+      body:"Os valores são informados pelo WhatsApp, de acordo com a avaliação do aparelho. É só chamar e descrever o que você precisa." },
+    { section:"duvidas", key:"faq-3", rotulo:"Dúvida 3",
+      title:"Como aciono a garantia da marca?",
+      body:"A Model Eletrônica atende as garantias das marcas para as quais é autorizada. Chame no WhatsApp (42) 99999-0003 informando a marca e o modelo do aparelho, com a nota fiscal em mãos, e descreva o defeito para confirmar o atendimento." },
+    { section:"equipe", key:"main", rotulo:"Nossa equipe (chamada e página da equipe)",
+      title:"Nossa equipe",
+      body:"Conheça quem atende você na Model Eletrônica — no balcão, na assistência técnica e nas garantias das marcas autorizadas." },
+    { section:"contato", key:"main", rotulo:"Contato e localização (título)",
+      title:"Contato e localização", body:"" }
+  ];
+  var MARCAS_PADRAO = ["Philco","Britânia","SEMP TCL","HQ","Hisense","Amovox",
+    "Polivox","Zebu","Zagonel","A5 Imports","Agratto","Hitway","Mallory",
+    "Ventissol","Gama","3Green Tecnology","Samsung"];
+  var EQUIPE_PADRAO = [
+    { name:"Sabrina", role:"Atendente", photo_url:"assets/sabrina.png", sort_order:1 },
+    { name:"Pamela", role:"Gerente", photo_url:"assets/pamela.png", sort_order:2 }
+  ];
+  var CONTATOS = [
+    { key:"site_name", rotulo:"Nome da loja", padrao:"Model Eletrônica" },
+    { key:"whatsapp", rotulo:"WhatsApp (como aparece no site)", padrao:"(42) 99999-0003",
+      ajuda:"Todos os botões de WhatsApp do site passam a usar este número." },
+    { key:"phone", rotulo:"Telefone fixo", padrao:"(42) 3635-4006" },
+    { key:"email", rotulo:"E-mail", padrao:"modeleletronica@hotmail.com" },
+    { key:"address", rotulo:"Endereço", area:true,
+      padrao:"Rua Coronel Guilherme de Paula, nº 947 - Centro\nLaranjeiras do Sul - PR, 85301-220" },
+    { key:"opening_hours", rotulo:"Horário de funcionamento",
+      padrao:"Segunda a sexta-feira · 08:30h – 12:00h · 13:00h – 18:00h · Sábado: fechado" },
+    { key:"instagram_url", rotulo:"Instagram (link completo)",
+      padrao:"https://www.instagram.com/modeleletronica/" },
+    { key:"facebook_url", rotulo:"Facebook (link completo)", padrao:"",
+      ajuda:"Guardado no banco; o site ainda não mostra botão do Facebook." }
+  ];
+
+  /* ---------- utilidades ---------- */
+  function $(id) { return document.getElementById(id); }
+  function el(tag, classe, texto) {
+    var n = document.createElement(tag);
+    if (classe) n.className = classe;
+    if (texto != null) n.textContent = texto;
+    return n;
+  }
+  var toastTimer = null;
+  function toast(msg, erro) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.className = "mostra" + (erro ? " erro" : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.className = ""; }, erro ? 6000 : 3500);
+  }
+  function campo(rotulo, valor, opcoes) {
+    opcoes = opcoes || {};
+    var caixa = el("div");
+    var lab = el("label", null, rotulo);
+    var input = document.createElement(opcoes.area ? "textarea" : "input");
+    if (!opcoes.area) input.type = opcoes.tipo || "text";
+    input.value = valor == null ? "" : valor;
+    if (opcoes.placeholder) input.placeholder = opcoes.placeholder;
+    lab.appendChild(input);
+    caixa.appendChild(lab);
+    if (opcoes.ajuda) caixa.appendChild(el("p", "ajuda", opcoes.ajuda));
+    caixa.input = input;
+    return caixa;
+  }
+  function publicado(valor) {
+    var lab = el("label", "check");
+    var input = document.createElement("input");
+    input.type = "checkbox";
+    input.checked = valor !== false;
+    lab.appendChild(input);
+    lab.appendChild(document.createTextNode("Publicado no site"));
+    lab.input = input;
+    return lab;
+  }
+  function botaoExcluir(aoConfirmar) {
+    var b = el("button", "btn btn-perigo btn-pequeno", "Excluir");
+    b.type = "button";
+    b.addEventListener("click", function () {
+      if (b.dataset.confirmando) { aoConfirmar(b); return; }
+      b.dataset.confirmando = "1";
+      b.textContent = "Confirmar exclusão?";
+      setTimeout(function () {
+        delete b.dataset.confirmando;
+        b.textContent = "Excluir";
+      }, 4000);
+    });
+    return b;
+  }
+
+  /* ---------- conversa com o Supabase ---------- */
+  function api(caminho, opcoes) {
+    opcoes = opcoes || {};
+    var headers = {
+      apikey: estado.chave,
+      "Content-Type": "application/json"
+    };
+    if (estado.token) headers.Authorization = "Bearer " + estado.token;
+    if (opcoes.prefer) headers.Prefer = opcoes.prefer;
+    return fetch(cfg.url + caminho, {
+      method: opcoes.method || "GET",
+      headers: headers,
+      body: opcoes.body ? JSON.stringify(opcoes.body) : undefined
+    }).then(function (r) {
+      return r.text().then(function (texto) {
+        var json = null;
+        try { json = texto ? JSON.parse(texto) : null; } catch (e) {}
+        if (!r.ok) {
+          var msg = (json && (json.message || json.msg || json.error_description ||
+                     json.error)) || ("Erro " + r.status);
+          if (r.status === 401 && estado.token) sair(true);
+          throw new Error(msg);
+        }
+        return json;
+      });
+    });
+  }
+  function agendarRenovacao(segundos) {
+    clearTimeout(estado.timer);
+    if (!segundos) return;
+    estado.timer = setTimeout(function () {
+      api("/auth/v1/token?grant_type=refresh_token", {
+        method: "POST", body: { refresh_token: estado.refresh }
+      }).then(function (s) {
+        estado.token = s.access_token;
+        estado.refresh = s.refresh_token;
+        agendarRenovacao(s.expires_in);
+      }).catch(function () { sair(true); });
+    }, Math.max(30, segundos - 120) * 1000);
+  }
+
+  /* ---------- login / logout ---------- */
+  if (!cfg.anonKey) $("bloco-chave").hidden = false;
+  if (/\/assets\/[^/]*$/.test(location.pathname)) {
+    $("voltar-site").href = "../";
+    $("ver-site").href = "../";
+  }
+  $("form-login").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var erro = $("login-erro");
+    erro.style.display = "none";
+    if (!cfg.anonKey) {
+      var chave = $("chave").value.trim();
+      if (!chave) {
+        erro.textContent = "Cole a chave pública (publishable) para entrar.";
+        erro.style.display = "block";
+        return;
+      }
+      if (chave.indexOf("sb_secret_") === 0) {
+        erro.textContent = "Essa é a chave secret — não use aqui. Cole a publishable.";
+        erro.style.display = "block";
+        return;
+      }
+      estado.chave = chave;
+    }
+    var login = $("login").value.trim();
+    var email = login.indexOf("@") !== -1 ? login
+      : (login === (cfg.adminLogin || "model947")
+          ? (cfg.adminEmail || "model947@modeleletronica.local")
+          : login + "@modeleletronica.local");
+    var btn = $("btn-entrar");
+    btn.disabled = true;
+    btn.textContent = "Entrando…";
+    api("/auth/v1/token?grant_type=password", {
+      method: "POST",
+      body: { email: email, password: $("senha").value }
+    }).then(function (s) {
+      estado.token = s.access_token;
+      estado.refresh = s.refresh_token;
+      agendarRenovacao(s.expires_in);
+      $("quem").textContent = "Model Eletrônica · " + login;
+      return carregar();
+    }).then(function () {
+      $("tela-login").hidden = true;
+      $("tela-painel").hidden = false;
+      desenharTudo();
+    }).catch(function (e) {
+      erro.textContent = /invalid login credentials/i.test(e.message)
+        ? "Login ou senha incorretos."
+        : "Não consegui entrar: " + e.message;
+      erro.style.display = "block";
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = "Entrar";
+    });
+  });
+  function sair(expirou) {
+    if (estado.token && !expirou) {
+      api("/auth/v1/logout", { method: "POST" }).catch(function () {});
+    }
+    estado.token = "";
+    estado.refresh = "";
+    clearTimeout(estado.timer);
+    $("tela-painel").hidden = true;
+    $("tela-login").hidden = false;
+    $("senha").value = "";
+    if (expirou) toast("A sessão expirou. Entre de novo.", true);
+  }
+  $("btn-sair").addEventListener("click", function () { sair(false); });
+
+  function carregar() {
+    return Promise.all([
+      api("/rest/v1/site_content?select=*&order=sort_order.asc"),
+      api("/rest/v1/team_members?select=*&order=sort_order.asc,name.asc"),
+      api("/rest/v1/authorized_brands?select=*&order=sort_order.asc,name.asc"),
+      api("/rest/v1/site_settings?select=*")
+    ]).then(function (r) {
+      dados.textos = r[0] || [];
+      dados.equipe = r[1] || [];
+      dados.marcas = r[2] || [];
+      dados.contatos = r[3] || [];
+      var vazios = [];
+      if (!dados.equipe.length) vazios.push("equipe");
+      if (!dados.marcas.length) vazios.push("marcas");
+      $("estado-banco").textContent = vazios.length
+        ? "Banco ainda sem: " + vazios.join(" e ") + ". Use o botão ao lado ou salve item a item."
+        : "Banco preenchido: " + dados.equipe.length + " na equipe, " +
+          dados.marcas.length + " marcas.";
+    });
+  }
+
+  /* ---------- abas ---------- */
+  document.querySelectorAll(".aba").forEach(function (aba) {
+    aba.addEventListener("click", function () {
+      document.querySelectorAll(".aba").forEach(function (a) {
+        a.setAttribute("aria-selected", a === aba ? "true" : "false");
+        $("aba-" + a.dataset.aba).hidden = a !== aba;
+      });
+    });
+  });
+
+  /* ---------- textos ---------- */
+  function linhaTexto(padrao) {
+    return dados.textos.filter(function (l) {
+      return l.section === padrao.section && l.key === padrao.key;
+    })[0] || null;
+  }
+  function salvarTexto(padrao, titulo, corpo, pub, ordem) {
+    return api("/rest/v1/site_content?on_conflict=section,key", {
+      method: "POST",
+      prefer: "resolution=merge-duplicates,return=representation",
+      body: [{
+        section: padrao.section, key: padrao.key,
+        title: titulo, body: corpo,
+        is_published: pub, sort_order: ordem
+      }]
+    });
+  }
+  function desenharTextos() {
+    var secao = $("aba-textos");
+    secao.textContent = "";
+    var acoes = el("div", "acoes");
+    var salvarTudo = el("button", "btn", "Salvar todos os textos");
+    salvarTudo.type = "button";
+    acoes.appendChild(salvarTudo);
+    secao.appendChild(acoes);
+    var coletores = [];
+    TEXTOS_PADRAO.forEach(function (padrao, i) {
+      var linha = linhaTexto(padrao);
+      var card = el("div", "card");
+      card.appendChild(el("h2", null, padrao.rotulo));
+      var ref = el("p", "ref", linha ? "Salvo no banco." : "Ainda não salvo no banco — mostrando o texto atual do site.");
+      card.appendChild(ref);
+      var fTitulo = campo("Título", linha && linha.title ? linha.title : padrao.title);
+      card.appendChild(fTitulo);
+      var fCorpo = null;
+      if (padrao.body) {
+        fCorpo = campo("Texto", linha && linha.body ? linha.body : padrao.body, { area: true });
+        card.appendChild(fCorpo);
+      }
+      var fPub = publicado(linha ? linha.is_published : true);
+      var rodape = el("div", "rodape");
+      rodape.appendChild(fPub);
+      rodape.appendChild(el("span", "espaco"));
+      var salvar = el("button", "btn btn-pequeno", "Salvar");
+      salvar.type = "button";
+      rodape.appendChild(salvar);
+      card.appendChild(rodape);
+      secao.appendChild(card);
+      function coletar() {
+        return salvarTexto(padrao, fTitulo.input.value.trim(),
+          fCorpo ? fCorpo.input.value.trim() : "", fPub.input.checked, i + 1);
+      }
+      coletores.push(coletar);
+      salvar.addEventListener("click", function () {
+        salvar.disabled = true;
+        coletar().then(function () {
+          ref.textContent = "Salvo no banco.";
+          toast("Texto salvo: " + padrao.rotulo);
+        }).catch(function (e) {
+          toast("Não salvou: " + e.message, true);
+        }).then(function () { salvar.disabled = false; });
+      });
+    });
+    salvarTudo.addEventListener("click", function () {
+      salvarTudo.disabled = true;
+      Promise.all(coletores.map(function (c) { return c(); }))
+        .then(function () { return carregar(); })
+        .then(function () { desenharTextos(); toast("Todos os textos salvos."); })
+        .catch(function (e) { toast("Não salvou: " + e.message, true); })
+        .then(function () { salvarTudo.disabled = false; });
+    });
+  }
+
+  /* ---------- equipe ---------- */
+  function desenharEquipe() {
+    var secao = $("aba-equipe");
+    secao.textContent = "";
+    var lista = dados.equipe.length ? dados.equipe.slice()
+      : EQUIPE_PADRAO.map(function (m) { return Object.assign({ _novo: true }, m); });
+    if (!dados.equipe.length) {
+      secao.appendChild(el("p", "vazio",
+        "A equipe ainda não está no banco. Abaixo estão as pessoas atuais do site: salve cada uma (ou use “Preencher banco”) para começar a editar por aqui."));
+    }
+    lista.forEach(function (membro) { secao.appendChild(cardMembro(membro)); });
+    var add = el("button", "btn btn-ghost", "+ Adicionar pessoa");
+    add.type = "button";
+    add.addEventListener("click", function () {
+      var card = cardMembro({ _novo: true, sort_order: lista.length + 1 });
+      secao.insertBefore(card, add);
+      card.querySelector("input").focus();
+    });
+    secao.appendChild(add);
+  }
+  function cardMembro(membro) {
+    var card = el("div", "card");
+    var cab = el("div", "rodape");
+    cab.style.marginTop = "0";
+    cab.appendChild(el("h2", null, membro.name || "Nova pessoa"));
+    if (membro._novo) cab.appendChild(el("span", "selo novo", "não salvo"));
+    card.appendChild(cab);
+    var grade = el("div", "grade-2");
+    var fNome = campo("Nome", membro.name);
+    var fFuncao = campo("Função", membro.role, { placeholder: "Ex.: Atendente" });
+    grade.appendChild(fNome); grade.appendChild(fFuncao);
+    card.appendChild(grade);
+    var fBio = campo("Bio (opcional)", membro.bio, { area: true });
+    card.appendChild(fBio);
+    var fFoto = campo("Foto (link ou caminho)", membro.photo_url, {
+      placeholder: "assets/sabrina.png ou https://…",
+      ajuda: "Pode ser o caminho de uma foto do site (assets/…) ou o link de uma imagem na internet."
+    });
+    card.appendChild(fFoto);
+    var previa = el("img", "foto-previa");
+    previa.alt = "";
+    function atualizarPrevia() {
+      var v = fFoto.input.value.trim();
+      previa.style.display = v ? "" : "none";
+      if (v) previa.src = v;
+    }
+    fFoto.input.addEventListener("input", atualizarPrevia);
+    card.appendChild(previa);
+    atualizarPrevia();
+    var grade2 = el("div", "grade-2");
+    var fWhats = campo("WhatsApp (opcional)", membro.whatsapp);
+    var fEmail = campo("E-mail (opcional)", membro.email);
+    var fTel = campo("Telefone (opcional)", membro.phone);
+    var fOrdem = campo("Ordem na página", membro.sort_order || 1, { tipo: "number" });
+    grade2.appendChild(fWhats); grade2.appendChild(fEmail);
+    grade2.appendChild(fTel); grade2.appendChild(fOrdem);
+    card.appendChild(grade2);
+    var fPub = publicado(membro.is_published);
+    var rodape = el("div", "rodape");
+    rodape.appendChild(fPub);
+    rodape.appendChild(el("span", "espaco"));
+    if (membro.id) {
+      rodape.appendChild(botaoExcluir(function (b) {
+        b.disabled = true;
+        api("/rest/v1/team_members?id=eq." + membro.id, { method: "DELETE" })
+          .then(function () { return carregar(); })
+          .then(function () { desenharEquipe(); toast("Pessoa excluída."); })
+          .catch(function (e) { toast("Não excluiu: " + e.message, true); b.disabled = false; });
+      }));
+    }
+    var salvar = el("button", "btn btn-pequeno", "Salvar pessoa");
+    salvar.type = "button";
+    rodape.appendChild(salvar);
+    card.appendChild(rodape);
+    salvar.addEventListener("click", function () {
+      var nome = fNome.input.value.trim();
+      if (!nome) { toast("Preencha o nome.", true); fNome.input.focus(); return; }
+      var corpo = {
+        name: nome,
+        role: fFuncao.input.value.trim() || null,
+        bio: fBio.input.value.trim() || null,
+        photo_url: fFoto.input.value.trim() || null,
+        whatsapp: fWhats.input.value.trim() || null,
+        email: fEmail.input.value.trim() || null,
+        phone: fTel.input.value.trim() || null,
+        sort_order: parseInt(fOrdem.input.value, 10) || 0,
+        is_published: fPub.input.checked
+      };
+      salvar.disabled = true;
+      var req = membro.id
+        ? api("/rest/v1/team_members?id=eq." + membro.id,
+            { method: "PATCH", prefer: "return=representation", body: corpo })
+        : api("/rest/v1/team_members",
+            { method: "POST", prefer: "return=representation", body: [corpo] });
+      req.then(function () { return carregar(); })
+        .then(function () { desenharEquipe(); toast("Pessoa salva: " + nome); })
+        .catch(function (e) { toast("Não salvou: " + e.message, true); })
+        .then(function () { salvar.disabled = false; });
+    });
+    return card;
+  }
+
+  /* ---------- marcas ---------- */
+  function desenharMarcas() {
+    var secao = $("aba-marcas");
+    secao.textContent = "";
+    var lista = dados.marcas.length ? dados.marcas.slice()
+      : MARCAS_PADRAO.map(function (nome, i) {
+          return { _novo: true, name: nome, sort_order: i + 1 };
+        });
+    if (!dados.marcas.length) {
+      secao.appendChild(el("p", "vazio",
+        "As marcas ainda não estão no banco. Abaixo está a lista atual do site: salve cada uma (ou use “Preencher banco”) para começar a editar por aqui."));
+    }
+    lista.forEach(function (marca) { secao.appendChild(cardMarca(marca)); });
+    var add = el("button", "btn btn-ghost", "+ Adicionar marca");
+    add.type = "button";
+    add.addEventListener("click", function () {
+      var card = cardMarca({ _novo: true, sort_order: lista.length + 1 });
+      secao.insertBefore(card, add);
+      card.querySelector("input").focus();
+    });
+    secao.appendChild(add);
+  }
+  function cardMarca(marca) {
+    var card = el("div", "card");
+    var cab = el("div", "rodape");
+    cab.style.marginTop = "0";
+    cab.appendChild(el("h2", null, marca.name || "Nova marca"));
+    if (marca._novo) cab.appendChild(el("span", "selo novo", "não salva"));
+    card.appendChild(cab);
+    var grade = el("div", "grade-2");
+    var fNome = campo("Nome da marca", marca.name);
+    var fOrdem = campo("Ordem na faixa", marca.sort_order || 1, { tipo: "number" });
+    grade.appendChild(fNome); grade.appendChild(fOrdem);
+    card.appendChild(grade);
+    var grade2 = el("div", "grade-2");
+    var fSite = campo("Site da marca (opcional)", marca.website_url,
+      { placeholder: "https://…" });
+    var fLogo = campo("Logo (link, opcional)", marca.logo_url,
+      { placeholder: "https://…",
+        ajuda: "Com logo, a faixa do site mostra a imagem no lugar do nome." });
+    grade2.appendChild(fSite); grade2.appendChild(fLogo);
+    card.appendChild(grade2);
+    var fDesc = campo("Descrição (opcional)", marca.description, { area: true });
+    card.appendChild(fDesc);
+    var fPub = publicado(marca.is_published);
+    var rodape = el("div", "rodape");
+    rodape.appendChild(fPub);
+    rodape.appendChild(el("span", "espaco"));
+    if (marca.id) {
+      rodape.appendChild(botaoExcluir(function (b) {
+        b.disabled = true;
+        api("/rest/v1/authorized_brands?id=eq." + marca.id, { method: "DELETE" })
+          .then(function () { return carregar(); })
+          .then(function () { desenharMarcas(); toast("Marca excluída."); })
+          .catch(function (e) { toast("Não excluiu: " + e.message, true); b.disabled = false; });
+      }));
+    }
+    var salvar = el("button", "btn btn-pequeno", "Salvar marca");
+    salvar.type = "button";
+    rodape.appendChild(salvar);
+    card.appendChild(rodape);
+    salvar.addEventListener("click", function () {
+      var nome = fNome.input.value.trim();
+      if (!nome) { toast("Preencha o nome da marca.", true); fNome.input.focus(); return; }
+      var corpo = {
+        name: nome,
+        website_url: fSite.input.value.trim() || null,
+        logo_url: fLogo.input.value.trim() || null,
+        description: fDesc.input.value.trim() || null,
+        sort_order: parseInt(fOrdem.input.value, 10) || 0,
+        is_published: fPub.input.checked
+      };
+      salvar.disabled = true;
+      var req = marca.id
+        ? api("/rest/v1/authorized_brands?id=eq." + marca.id,
+            { method: "PATCH", prefer: "return=representation", body: corpo })
+        : api("/rest/v1/authorized_brands?on_conflict=name",
+            { method: "POST",
+              prefer: "resolution=merge-duplicates,return=representation",
+              body: [corpo] });
+      req.then(function () { return carregar(); })
+        .then(function () { desenharMarcas(); toast("Marca salva: " + nome); })
+        .catch(function (e) { toast("Não salvou: " + e.message, true); })
+        .then(function () { salvar.disabled = false; });
+    });
+    return card;
+  }
+
+  /* ---------- contatos ---------- */
+  function desenharContatos() {
+    var secao = $("aba-contatos");
+    secao.textContent = "";
+    var card = el("div", "card");
+    card.appendChild(el("h2", null, "Contatos e configurações"));
+    card.appendChild(el("p", "ref",
+      "Valem para a página inicial, a página da equipe e o rodapé."));
+    var campos = {};
+    CONTATOS.forEach(function (c) {
+      var linha = dados.contatos.filter(function (l) { return l.key === c.key; })[0];
+      var f = campo(c.rotulo,
+        linha && linha.value ? linha.value : c.padrao,
+        { area: !!c.area, ajuda: c.ajuda });
+      campos[c.key] = f;
+      card.appendChild(f);
+    });
+    var rodape = el("div", "rodape");
+    rodape.appendChild(el("span", "espaco"));
+    var salvar = el("button", "btn", "Salvar contatos");
+    salvar.type = "button";
+    rodape.appendChild(salvar);
+    card.appendChild(rodape);
+    secao.appendChild(card);
+    salvar.addEventListener("click", function () {
+      salvar.disabled = true;
+      api("/rest/v1/site_settings?on_conflict=key", {
+        method: "POST",
+        prefer: "resolution=merge-duplicates,return=representation",
+        body: CONTATOS.map(function (c) {
+          return { key: c.key, value: campos[c.key].input.value.trim() };
+        })
+      }).then(function () { return carregar(); })
+        .then(function () { toast("Contatos salvos."); })
+        .catch(function (e) { toast("Não salvou: " + e.message, true); })
+        .then(function () { salvar.disabled = false; });
+    });
+  }
+
+  function desenharTudo() {
+    desenharTextos();
+    desenharEquipe();
+    desenharMarcas();
+    desenharContatos();
+  }
+
+  /* ---------- preencher o banco com o conteúdo atual ---------- */
+  $("btn-preencher").addEventListener("click", function () {
+    var btn = $("btn-preencher");
+    if (!btn.dataset.confirmando) {
+      btn.dataset.confirmando = "1";
+      btn.textContent = "Confirmar? Textos, marcas e contatos voltam ao conteúdo atual do site";
+      setTimeout(function () {
+        delete btn.dataset.confirmando;
+        btn.textContent = "Preencher banco com o conteúdo atual do site";
+      }, 6000);
+      return;
+    }
+    delete btn.dataset.confirmando;
+    btn.disabled = true;
+    btn.textContent = "Preenchendo…";
+    var tarefas = [
+      api("/rest/v1/site_content?on_conflict=section,key", {
+        method: "POST", prefer: "resolution=merge-duplicates",
+        body: TEXTOS_PADRAO.map(function (p, i) {
+          return { section: p.section, key: p.key, title: p.title,
+                   body: p.body, is_published: true, sort_order: i + 1 };
+        })
+      }),
+      api("/rest/v1/site_settings?on_conflict=key", {
+        method: "POST", prefer: "resolution=merge-duplicates",
+        body: CONTATOS.map(function (c) { return { key: c.key, value: c.padrao }; })
+      }),
+      api("/rest/v1/authorized_brands?on_conflict=name", {
+        method: "POST", prefer: "resolution=merge-duplicates",
+        body: MARCAS_PADRAO.map(function (nome, i) {
+          return { name: nome, sort_order: i + 1, is_published: true };
+        })
+      })
+    ];
+    if (!dados.equipe.length) {
+      tarefas.push(api("/rest/v1/team_members", {
+        method: "POST",
+        body: EQUIPE_PADRAO.map(function (m) {
+          return { name: m.name, role: m.role, photo_url: m.photo_url,
+                   sort_order: m.sort_order, is_published: true };
+        })
+      }));
+    }
+    Promise.all(tarefas)
+      .then(function () { return carregar(); })
+      .then(function () {
+        desenharTudo();
+        toast("Banco preenchido com o conteúdo atual. Agora é só editar.");
+      })
+      .catch(function (e) { toast("Não preencheu: " + e.message, true); })
+      .then(function () {
+        btn.disabled = false;
+        btn.textContent = "Preencher banco com o conteúdo atual do site";
+      });
+  });
+}
+
+(function () {
+  var s = document.createElement("script");
+  s.src = "assets/supabase-config.js";
+  s.onload = iniciarPainel;
+  s.onerror = function () {
+    var reserva = document.createElement("script");
+    reserva.src = new URL("supabase-config.js", location.href).href;
+    reserva.onload = iniciarPainel;
+    reserva.onerror = iniciarPainel;
+    document.body.appendChild(reserva);
+  };
+  document.body.appendChild(s);
+})();
+</script>
+</body>
+</html>

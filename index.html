@@ -998,22 +998,23 @@
     display:flex; align-items:center; justify-content:center;
     position:fixed; inset:0; z-index:90;
     padding:16px 16px max(16px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    overflow-y:auto;
     background:rgba(13,18,26,.72);
     -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
     animation:site-popup-fundo .35s ease both;
   }
   html.natal .site-popup.aberto{background:rgba(24,4,8,.72)}
   .site-popup-cartao{
-    position:relative; width:min(92vw, 430px);
+    position:relative; width:min(92vw, 430px); margin:auto;
     animation:site-popup-entra .45s cubic-bezier(.2,.9,.3,1.15) both;
   }
   .site-popup-imagem{
-    width:100%; height:auto; max-height:calc(100dvh - 48px);
+    width:100%; height:auto; max-height:calc(100dvh - 136px);
     object-fit:contain; border-radius:18px; background:#14171c;
     box-shadow:0 24px 60px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.18);
   }
   .site-popup-cartao.com-texto .site-popup-imagem{
-    max-height:52dvh; object-fit:cover; border-radius:18px 18px 0 0;
+    max-height:44dvh; object-fit:cover; border-radius:18px 18px 0 0;
   }
   .site-popup-corpo{
     background:var(--surface); color:var(--ink); text-align:center;
@@ -1031,6 +1032,34 @@
   .site-popup-botao:hover{background:var(--blue-dark)}
   .site-popup-botao.eh-whats{background:var(--whats)}
   .site-popup-botao.eh-whats:hover{background:var(--whats-dark)}
+  /* dois botões embaixo do pop-up: Instagram e Entrar no site */
+  .site-popup-acoes{
+    display:flex; gap:10px; margin-top:12px;
+  }
+  .site-popup-acao{
+    flex:1 1 0; min-width:0; min-height:52px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 14px; border:0; border-radius:14px;
+    font:inherit; font-weight:700; font-size:1rem; line-height:1.15;
+    color:#fff; text-decoration:none; text-align:center; cursor:pointer;
+    box-shadow:0 12px 28px rgba(0,0,0,.4);
+  }
+  .site-popup-acao svg{width:21px; height:21px; flex:none}
+  .site-popup-acao.eh-instagram{
+    background:linear-gradient(45deg, #f09433, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888);
+  }
+  .site-popup-acao.eh-instagram:hover{filter:brightness(1.08)}
+  .site-popup-acao.eh-entrar{background:var(--blue)}
+  .site-popup-acao.eh-entrar:hover{background:var(--blue-dark)}
+  html.natal .site-popup-acao.eh-entrar{
+    background:linear-gradient(160deg, #cf2233, #8f1220);
+    color:#ffe9bd; box-shadow:0 12px 28px rgba(0,0,0,.4), inset 0 0 0 1px rgba(244,185,66,.75);
+  }
+  html.natal .site-popup-acao.eh-entrar:hover{background:linear-gradient(160deg, #e03447, #a31621)}
+  .site-popup-acao:focus-visible{outline:3px solid #fff; outline-offset:2px}
+  @media (max-width:360px){
+    .site-popup-acao{font-size:.94rem; padding:12px 8px}
+  }
   .site-popup-fechar{
     position:absolute; top:-14px; right:-10px; z-index:1;
     width:44px; height:44px; border-radius:50%;
@@ -1624,6 +1653,10 @@
       <p id="site-popup-mensagem" hidden></p>
       <a class="site-popup-botao" id="site-popup-botao" href="#" target="_blank" rel="noopener" hidden></a>
     </div>
+    <div class="site-popup-acoes">
+      <a class="site-popup-acao eh-instagram" data-setting="instagram_url" href="https://www.instagram.com/modeleletronica/" target="_blank" rel="noopener" aria-label="Instagram da Model Eletrônica, @modeleletronica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+      <button class="site-popup-acao eh-entrar" id="site-popup-entrar" type="button"><span>Entrar no site</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
   </div>
 </div>
 
@@ -2114,6 +2147,8 @@
     document.documentElement.style.overflow = "";
   }
   fechar.addEventListener("click", fecharPopup);
+  var entrar = document.getElementById("site-popup-entrar");
+  if (entrar) entrar.addEventListener("click", fecharPopup);
   popup.addEventListener("click", function (evento) {
     if (evento.target === popup) fecharPopup();
   });

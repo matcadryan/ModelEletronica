@@ -5,7 +5,7 @@
   vao embutidas aqui dentro, sem depender da pasta assets/. Fica
   ao lado do index.html no site publicado.
   Visão geral + edita o banco Supabase (projeto model-eletronica): textos, equipe,
-  marcas autorizadas e contatos.
+  marcas autorizadas, contatos e o pop-up ao entrar no site.
 -->
 <html lang="pt-BR">
 <head>
@@ -77,7 +77,7 @@
   label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 5px}
   label:first-child{margin-top:0}
   input[type="text"],input[type="password"],input[type="email"],input[type="url"],
-  input[type="tel"],input[type="number"],input[type="search"],textarea{
+  input[type="tel"],input[type="number"],input[type="search"],input[type="date"],textarea{
     width:100%;font:inherit;color:var(--ink);background:var(--surface);
     border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;
   }
@@ -299,6 +299,25 @@
   @media (max-width:820px){.grade-contatos{grid-template-columns:1fr}
     .previa-contato{position:static}}
 
+  /* prévia do pop-up (aba Pop-up) */
+  .popup-previa{position:sticky;top:20px}
+  .popup-previa-palco{background:linear-gradient(155deg,var(--graphite-2),var(--graphite) 60%,#14365e);
+    border-radius:14px;padding:22px 16px;display:grid;place-items:center;min-height:240px}
+  .popup-previa-cartao{width:min(100%,320px)}
+  .popup-previa-cartao img{width:100%;display:block;border-radius:16px;
+    max-height:340px;object-fit:cover;background:#14171c}
+  .popup-previa-cartao.com-texto img{border-radius:16px 16px 0 0}
+  .popup-previa-corpo{background:var(--surface);color:var(--ink);text-align:center;
+    border-radius:16px;padding:22px 18px;box-shadow:var(--shadow)}
+  .popup-previa-cartao.com-imagem .popup-previa-corpo{border-radius:0 0 16px 16px}
+  .popup-previa-corpo h3{font-size:1.65rem;text-transform:uppercase;margin:0 0 6px}
+  .popup-previa-corpo p{margin:0;color:var(--ink-soft);white-space:pre-line}
+  .popup-previa-botao{display:inline-flex;margin-top:14px;padding:10px 20px;
+    border-radius:999px;background:var(--blue);color:#fff;font-weight:700}
+  .popup-previa-botao.eh-whats{background:#1faa55}
+  .popup-previa-vazia{color:#dbe4f0;text-align:center;font-weight:600;padding:16px}
+  @media (max-width:820px){.popup-previa{position:static}}
+
   /* ---------- visão geral ---------- */
   .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
   @media (max-width:980px){.kpis{grid-template-columns:1fr 1fr}}
@@ -452,6 +471,7 @@
         <button class="aba" role="tab" data-aba="equipe" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9"/><path d="M17.5 15.3c2 .6 3.5 2.2 4 4.7"/></svg>Equipe<span class="badge" id="badge-equipe">–</span></button>
         <button class="aba" role="tab" data-aba="marcas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5"/></svg>Marcas<span class="badge" id="badge-marcas">–</span></button>
         <button class="aba" role="tab" data-aba="contatos" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg>Contatos</button>
+        <button class="aba" role="tab" data-aba="popup" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>Pop-up<span class="badge" id="badge-popup">–</span></button>
       </nav>
       <div class="sidebar-rodape">
         <p id="estado-banco"></p>
@@ -484,6 +504,7 @@
       <section id="aba-equipe" hidden></section>
       <section id="aba-marcas" hidden></section>
       <section id="aba-contatos" hidden></section>
+      <section id="aba-popup" hidden></section>
       <p class="vazio" id="busca-vazia" hidden>Nada encontrado para essa busca nesta seção.</p>
 
       <footer>
@@ -530,7 +551,7 @@ function fotoDoBanco(url) {
 }
 
 /* O painel comeca direto: a chave publica ja esta embutida acima. */
-var ICONES = {"grid": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>", "type": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 6V4h14v2\"/><path d=\"M12 4v16\"/><path d=\"M9 20h6\"/></svg>", "users": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5\"/><path d=\"M16 5.2a3.5 3.5 0 0 1 0 5.9\"/><path d=\"M17.5 15.3c2 .6 3.5 2.2 4 4.7\"/></svg>", "award": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"5.5\"/><path d=\"M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5\"/></svg>", "phone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z\"/></svg>", "eye": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "out": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3\"/><path d=\"M16 17l5-5-5-5\"/><path d=\"M21 12H9\"/></svg>", "search": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4.6-4.6\"/></svg>", "refresh": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 12a8 8 0 1 1-2.3-5.6\"/><path d=\"M20 3v4h-4\"/></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m4.5 12.5 5 5 10-11\"/></svg>", "alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v9\"/><circle cx=\"12\" cy=\"17.5\" r=\".5\" fill=\"currentColor\"/><path d=\"M10.3 3.6 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z\"/></svg>", "clock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3.5 2\"/></svg>", "pin": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.8\"/></svg>", "mail": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6\"/></svg>", "chat": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-5.2A8 8 0 1 1 21 12z\"/></svg>", "db": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13\"/><path d=\"M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/></svg>", "camera": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/></svg>", "upload": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M12 3v12\"/></svg>"};
+var ICONES = {"grid": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>", "type": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 6V4h14v2\"/><path d=\"M12 4v16\"/><path d=\"M9 20h6\"/></svg>", "users": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5\"/><path d=\"M16 5.2a3.5 3.5 0 0 1 0 5.9\"/><path d=\"M17.5 15.3c2 .6 3.5 2.2 4 4.7\"/></svg>", "award": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"9\" r=\"5.5\"/><path d=\"M8.8 13.5 7 21l5-2.6L17 21l-1.8-7.5\"/></svg>", "phone": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 6.2 2 2 0 0 1 5 4z\"/></svg>", "eye": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "out": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3\"/><path d=\"M16 17l5-5-5-5\"/><path d=\"M21 12H9\"/></svg>", "search": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20.5 20.5-4.6-4.6\"/></svg>", "refresh": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 12a8 8 0 1 1-2.3-5.6\"/><path d=\"M20 3v4h-4\"/></svg>", "check": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m4.5 12.5 5 5 10-11\"/></svg>", "alert": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 4v9\"/><circle cx=\"12\" cy=\"17.5\" r=\".5\" fill=\"currentColor\"/><path d=\"M10.3 3.6 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0z\"/></svg>", "clock": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3.5 2\"/></svg>", "pin": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.8\"/></svg>", "mail": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6\"/></svg>", "chat": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.5-5.2A8 8 0 1 1 21 12z\"/></svg>", "db": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13\"/><path d=\"M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3\"/></svg>", "camera": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/></svg>", "upload": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M12 3v12\"/></svg>", "popup": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 11 18-5v12L3 14v-3z\"/><path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/></svg>"};
 function iniciarPainel() {
   "use strict";
   var cfg = window.MODEL_SUPABASE || {};
@@ -1067,7 +1088,8 @@ function iniciarPainel() {
     textos: ["Textos", "Títulos e textos de cada seção da página inicial, com prévia ao vivo."],
     equipe: ["Equipe", "Quem aparece no carrossel da equipe: nome, função e foto — a foto pode ser enviada direto do celular ou do computador."],
     marcas: ["Marcas autorizadas", "A faixa de marcas atendidas em garantia no site."],
-    contatos: ["Contatos", "WhatsApp, telefone, endereço e horários exibidos no site."]
+    contatos: ["Contatos", "WhatsApp, telefone, endereço e horários exibidos no site."],
+    popup: ["Pop-up", "A janela que abre quando a pessoa entra no site: título, mensagem, imagem, botão e período."]
   };
   function trocarAba(nome) {
     document.querySelectorAll(".aba").forEach(function (a) {
@@ -1076,7 +1098,7 @@ function iniciarPainel() {
     });
     $("titulo-secao").textContent = SECOES[nome][0];
     $("descricao-secao").textContent = SECOES[nome][1];
-    $("caixa-busca").hidden = nome === "resumo" || nome === "contatos";
+    $("caixa-busca").hidden = nome === "resumo" || nome === "contatos" || nome === "popup";
     $("busca").value = "";
     filtrarCards("");
     window.scrollTo({ top: 0 });
@@ -1105,6 +1127,8 @@ function iniciarPainel() {
     $("badge-textos").textContent = salvos + "/" + TEXTOS_PADRAO.length;
     $("badge-equipe").textContent = dados.equipe.length || EQUIPE_PADRAO.length;
     $("badge-marcas").textContent = dados.marcas.length || MARCAS_PADRAO.length;
+    $("badge-popup").textContent = !popupConfigurado() ? "padrão"
+      : popupLigado() ? "ligado" : "desligado";
   }
 
   /* ---------- visão geral ---------- */
@@ -1243,7 +1267,8 @@ function iniciarPainel() {
     [["type", "Editar textos", "textos"],
      ["users", "Editar equipe", "equipe"],
      ["award", "Editar marcas", "marcas"],
-     ["phone", "Editar contatos", "contatos"]].forEach(function (a) {
+     ["phone", "Editar contatos", "contatos"],
+     ["popup", "Editar pop-up", "popup"]].forEach(function (a) {
       var b = el("button", "btn btn-ghost btn-pequeno");
       b.type = "button";
       b.innerHTML = ICONES[a[0]];
@@ -1792,6 +1817,388 @@ function iniciarPainel() {
     return card;
   }
 
+
+  /* ---------- pop-up ao entrar no site ----------
+     As chaves popup_* moram em site_settings, junto dos contatos.
+     Sem popup_enabled no banco, o site mostra o padrão (imagem de
+     Natal de 1 a 26 de dezembro); salvando aqui, o painel passa a
+     mandar: desligado não abre nenhum pop-up, nem o de Natal. */
+  var POPUP_CHAVES = ["popup_enabled", "popup_title", "popup_message",
+    "popup_image", "popup_button_label", "popup_button_url",
+    "popup_start", "popup_end"];
+  function valorConfig(chave) {
+    var linha = dados.contatos.filter(function (l) {
+      return l.key === chave;
+    })[0];
+    return linha && linha.value != null ? String(linha.value) : null;
+  }
+  function popupConfigurado() {
+    return valorConfig("popup_enabled") !== null;
+  }
+  function popupLigado() {
+    return /^(true|1|sim)$/i.test((valorConfig("popup_enabled") || "").trim());
+  }
+  function desenharPopup() {
+    var secao = $("aba-popup");
+    secao.textContent = "";
+    var configurado = popupConfigurado();
+    var card = el("div", "card");
+    var cab = el("div", "card-cab");
+    cab.appendChild(el("h2", null, "Pop-up ao entrar no site"));
+    var selo = el("span", "selo");
+    cab.appendChild(selo);
+    card.appendChild(cab);
+    card.appendChild(el("p", "ref", configurado
+      ? "É esta janela que abre quando a pessoa entra no site. " +
+        "Edite, confira na prévia ao lado e toque em “Salvar pop-up”."
+      : "Ainda não há pop-up salvo no painel: por enquanto o site " +
+        "mostra o pop-up de Natal (1 a 26 de dezembro). Monte o seu " +
+        "abaixo e toque em “Salvar pop-up” para mandar nele o ano todo."));
+
+    var labLigado = el("label", "check");
+    var ligado = document.createElement("input");
+    ligado.type = "checkbox";
+    ligado.checked = configurado ? popupLigado() : true;
+    labLigado.appendChild(ligado);
+    labLigado.appendChild(document.createTextNode("Mostrar o pop-up no site"));
+    card.appendChild(labLigado);
+    card.appendChild(el("p", "ajuda",
+      "Desligado, nenhum pop-up abre — nem o de Natal. " +
+      "O interruptor vale depois de tocar em “Salvar pop-up”."));
+
+    var fTitulo = campo("Título", valorConfig("popup_title") || "",
+      { placeholder: "Ex.: Fechado nos feriados" });
+    card.appendChild(fTitulo);
+    var fMensagem = campo("Mensagem", valorConfig("popup_message") || "",
+      { area: true,
+        placeholder: "Ex.: Nos dias 25/12 e 01/01 a loja estará fechada. " +
+          "Voltamos no próximo dia útil, das 8h30 às 18h." });
+    card.appendChild(fMensagem);
+
+    /* imagem do aparelho, igual à foto da equipe: reduzida aqui e
+       guardada no banco (popup_image); link fica como alternativa */
+    var imagemValor = valorConfig("popup_image") || "";
+    card.appendChild(el("label", null, "Imagem do pop-up (opcional)"));
+    var fotoCaixa = el("div", "foto-caixa");
+    var previaImg = el("img", "foto-previa");
+    previaImg.alt = "";
+    var fotoVazia = el("div", "foto-vazia");
+    fotoVazia.innerHTML = ICONES.camera + "<span>Sem imagem</span>";
+    var fotoAcoes = el("div", "foto-acoes");
+    var fotoStatus = el("p", "foto-status");
+    var fotoBotoes = el("div", "foto-botoes");
+    var btnEnviar = el("button", "btn btn-pequeno");
+    btnEnviar.type = "button";
+    btnEnviar.innerHTML = ICONES.upload + "<span>Enviar imagem do aparelho</span>";
+    var btnRemover = el("button", "btn btn-perigo btn-pequeno", "Remover imagem");
+    btnRemover.type = "button";
+    var arquivo = document.createElement("input");
+    arquivo.type = "file";
+    arquivo.accept = "image/jpeg,image/png,image/webp,image/gif";
+    arquivo.className = "arquivo-oculto";
+    arquivo.setAttribute("aria-label", "Escolher imagem do pop-up");
+    fotoBotoes.appendChild(btnEnviar);
+    fotoBotoes.appendChild(btnRemover);
+    fotoAcoes.appendChild(fotoStatus);
+    fotoAcoes.appendChild(el("p", "ajuda",
+      "Escolha uma imagem da galeria do celular ou dos arquivos do " +
+      "computador (no computador, também pode arrastar para esta caixa). " +
+      "Ela é reduzida automaticamente. Sem imagem, o pop-up mostra " +
+      "só o título e a mensagem."));
+    fotoAcoes.appendChild(fotoBotoes);
+    fotoAcoes.appendChild(arquivo);
+    fotoCaixa.appendChild(previaImg);
+    fotoCaixa.appendChild(fotoVazia);
+    fotoCaixa.appendChild(fotoAcoes);
+    card.appendChild(fotoCaixa);
+    var detalhesLink = el("details", "foto-link");
+    detalhesLink.appendChild(el("summary", null, "Ou usar um link de imagem"));
+    var fImagem = campo("Link da imagem",
+      /^data:/i.test(imagemValor) ? "" : imagemValor,
+      { placeholder: "https://…",
+        ajuda: "A imagem de Natal que já vem no site pode ser usada " +
+          "com embutida:popup-natal.jpg." });
+    detalhesLink.appendChild(fImagem);
+    card.appendChild(detalhesLink);
+
+    var gradeBotao = el("div", "grade-2");
+    var fBotaoTexto = campo("Texto do botão (opcional)",
+      valorConfig("popup_button_label") || "",
+      { placeholder: "Ex.: Chamar no WhatsApp" });
+    var fBotaoUrl = campo("Link do botão (opcional)",
+      valorConfig("popup_button_url") || "",
+      { placeholder: "https://…",
+        ajuda: "Sem link, o botão abre o WhatsApp da loja." });
+    gradeBotao.appendChild(fBotaoTexto);
+    gradeBotao.appendChild(fBotaoUrl);
+    card.appendChild(gradeBotao);
+
+    var gradeDatas = el("div", "grade-2");
+    var fInicio = campo("Começa em (opcional)",
+      valorConfig("popup_start") || "",
+      { tipo: "date", ajuda: "Vazio: começa assim que salvar." });
+    var fFim = campo("Termina em (opcional)",
+      valorConfig("popup_end") || "",
+      { tipo: "date", ajuda: "Vazio: fica até você desligar." });
+    gradeDatas.appendChild(fInicio);
+    gradeDatas.appendChild(fFim);
+    card.appendChild(gradeDatas);
+
+    var rodape = el("div", "rodape");
+    var apagar = null;
+    if (configurado) {
+      apagar = el("button", "btn btn-perigo btn-pequeno",
+        "Apagar e voltar ao pop-up de Natal");
+      apagar.type = "button";
+      rodape.appendChild(apagar);
+    }
+    rodape.appendChild(el("span", "espaco"));
+    var salvar = el("button", "btn", "Salvar pop-up");
+    salvar.type = "button";
+    rodape.appendChild(salvar);
+    card.appendChild(rodape);
+
+    /* prévia ao vivo */
+    var previaCard = el("div", "card popup-previa");
+    previaCard.appendChild(el("h2", null, "Prévia"));
+    var palco = el("div", "popup-previa-palco");
+    var cartaoPrev = el("div", "popup-previa-cartao");
+    var imgPrev = document.createElement("img");
+    imgPrev.alt = "";
+    var corpoPrev = el("div", "popup-previa-corpo");
+    var tituloPrev = el("h3");
+    var mensagemPrev = el("p");
+    var botaoPrev = el("span", "popup-previa-botao");
+    corpoPrev.appendChild(tituloPrev);
+    corpoPrev.appendChild(mensagemPrev);
+    corpoPrev.appendChild(botaoPrev);
+    cartaoPrev.appendChild(imgPrev);
+    cartaoPrev.appendChild(corpoPrev);
+    var vaziaPrev = el("div", "popup-previa-vazia");
+    palco.appendChild(cartaoPrev);
+    palco.appendChild(vaziaPrev);
+    previaCard.appendChild(palco);
+    var estadoPrev = el("p", "ajuda");
+    previaCard.appendChild(estadoPrev);
+
+    var grade = el("div", "grade-contatos");
+    grade.appendChild(card);
+    grade.appendChild(previaCard);
+    secao.appendChild(grade);
+
+    function dataBr(iso) {
+      var p = String(iso || "").split("-");
+      return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : iso;
+    }
+    function atualizarPrevia() {
+      var titulo = fTitulo.input.value.trim();
+      var mensagem = fMensagem.input.value.trim();
+      var botaoTexto = fBotaoTexto.input.value.trim();
+      var resolvida = fotoDoBanco(imagemValor);
+      var ehNatal = /^embutida:popup-natal/i.test(imagemValor.trim());
+      var temImagem = !!(resolvida || ehNatal);
+      var temTexto = !!(titulo || mensagem || botaoTexto);
+      var temConteudo = temImagem || temTexto;
+
+      previaImg.style.display = resolvida ? "" : "none";
+      fotoVazia.style.display = resolvida ? "none" : "";
+      if (resolvida) previaImg.src = resolvida;
+      btnRemover.style.display = imagemValor ? "" : "none";
+      fotoStatus.textContent = !imagemValor ? "Nenhuma imagem ainda."
+        : /^data:/i.test(imagemValor) ? "Imagem enviada pelo painel."
+        : ehNatal ? "Imagem de Natal que já vem no site."
+        : "Imagem por link.";
+
+      cartaoPrev.style.display = temConteudo ? "" : "none";
+      vaziaPrev.style.display = temConteudo ? "none" : "";
+      vaziaPrev.textContent = configurado
+        ? "Nada para mostrar ainda."
+        : "Sem pop-up salvo, o site mostra a imagem de Natal " +
+          "de 1 a 26 de dezembro.";
+      imgPrev.style.display = resolvida ? "" : "none";
+      if (resolvida) imgPrev.src = resolvida;
+      corpoPrev.style.display = temTexto ? "" : "none";
+      tituloPrev.style.display = titulo ? "" : "none";
+      tituloPrev.textContent = titulo;
+      mensagemPrev.style.display = mensagem ? "" : "none";
+      mensagemPrev.textContent = mensagem;
+      botaoPrev.style.display = botaoTexto ? "" : "none";
+      botaoPrev.textContent = botaoTexto;
+      botaoPrev.className = "popup-previa-botao" +
+        (!fBotaoUrl.input.value.trim() ||
+         /wa\.me\/|whatsapp/i.test(fBotaoUrl.input.value) ? " eh-whats" : "");
+      cartaoPrev.classList.toggle("com-imagem", !!resolvida);
+      cartaoPrev.classList.toggle("com-texto", temTexto);
+
+      selo.className = "selo " + (!ligado.checked ? "oculto"
+        : temConteudo ? "publicado" : "novo");
+      selo.textContent = !ligado.checked ? "desligado"
+        : temConteudo ? "ligado no site" : "ligado, sem conteúdo";
+      if (!ligado.checked) {
+        estadoPrev.textContent =
+          "Salvando assim, nenhum pop-up abre no site — nem o de Natal.";
+      } else if (!temConteudo) {
+        estadoPrev.textContent =
+          "Preencha título, mensagem ou imagem para o pop-up aparecer.";
+      } else {
+        var periodo = [];
+        if (fInicio.input.value) periodo.push("a partir de " + dataBr(fInicio.input.value));
+        if (fFim.input.value) periodo.push("até " + dataBr(fFim.input.value));
+        estadoPrev.textContent = "Abre ao entrar no site" +
+          (periodo.length ? ", " + periodo.join(" ") : "") + ".";
+      }
+    }
+    [fTitulo, fMensagem, fBotaoTexto, fBotaoUrl, fInicio, fFim]
+      .forEach(function (f) {
+        f.input.addEventListener("input", atualizarPrevia);
+        f.input.addEventListener("change", atualizarPrevia);
+      });
+    ligado.addEventListener("change", function () {
+      marcarAlterado(labLigado);
+      atualizarPrevia();
+    });
+    previaImg.addEventListener("error", function () {
+      previaImg.style.display = "none";
+      fotoVazia.style.display = "";
+      fotoStatus.textContent =
+        "Não carregou essa imagem. Confira o link ou envie do aparelho.";
+    });
+    imgPrev.addEventListener("error", function () {
+      imgPrev.style.display = "none";
+    });
+    fImagem.input.addEventListener("input", function () {
+      imagemValor = fImagem.input.value.trim();
+      atualizarPrevia();
+    });
+    function processarImagem(arquivoImagem) {
+      if (!arquivoImagem) return;
+      var rotulo = btnEnviar.querySelector("span");
+      btnEnviar.disabled = true;
+      if (rotulo) rotulo.textContent = "Preparando imagem…";
+      prepararFoto(arquivoImagem).then(function (dados) {
+        imagemValor = dados;
+        fImagem.input.value = "";
+        atualizarPrevia();
+        marcarAlterado(card);
+        toast("Imagem pronta. Toque em “Salvar pop-up” para publicar.");
+      }).catch(function (e) {
+        toast(e.message, true);
+      }).then(function () {
+        btnEnviar.disabled = false;
+        if (rotulo) rotulo.textContent = "Enviar imagem do aparelho";
+      });
+    }
+    btnEnviar.addEventListener("click", function () { arquivo.click(); });
+    arquivo.addEventListener("change", function () {
+      var escolhido = arquivo.files && arquivo.files[0];
+      arquivo.value = "";
+      processarImagem(escolhido);
+    });
+    fotoCaixa.addEventListener("dragover", function (ev) {
+      ev.preventDefault();
+      fotoCaixa.classList.add("arrastando");
+    });
+    fotoCaixa.addEventListener("dragleave", function () {
+      fotoCaixa.classList.remove("arrastando");
+    });
+    fotoCaixa.addEventListener("drop", function (ev) {
+      ev.preventDefault();
+      fotoCaixa.classList.remove("arrastando");
+      processarImagem(ev.dataTransfer && ev.dataTransfer.files &&
+        ev.dataTransfer.files[0]);
+    });
+    btnRemover.addEventListener("click", function () {
+      imagemValor = "";
+      fImagem.input.value = "";
+      atualizarPrevia();
+      marcarAlterado(card);
+      toast("Imagem removida. Toque em “Salvar pop-up” para confirmar.");
+    });
+    atualizarPrevia();
+
+    salvar.addEventListener("click", function () {
+      var titulo = fTitulo.input.value.trim();
+      var mensagem = fMensagem.input.value.trim();
+      var url = fBotaoUrl.input.value.trim();
+      if (ligado.checked && !titulo && !mensagem && !imagemValor) {
+        toast("Preencha título, mensagem ou imagem — ou desligue o interruptor.", true);
+        fTitulo.input.focus();
+        return;
+      }
+      if (fInicio.input.value && fFim.input.value &&
+          fFim.input.value < fInicio.input.value) {
+        toast("A data de término é antes da de começo. Confira as datas.", true);
+        fFim.input.focus();
+        return;
+      }
+      if (url && !/^https?:\/\//i.test(url)) {
+        if (/^www\./i.test(url)) url = "https://" + url;
+        else {
+          toast("O link do botão precisa começar com https://", true);
+          fBotaoUrl.input.focus();
+          return;
+        }
+      }
+      var valores = {
+        popup_enabled: ligado.checked ? "true" : "false",
+        popup_title: titulo,
+        popup_message: mensagem,
+        popup_image: imagemValor,
+        popup_button_label: fBotaoTexto.input.value.trim(),
+        popup_button_url: url,
+        popup_start: fInicio.input.value || "",
+        popup_end: fFim.input.value || ""
+      };
+      salvar.disabled = true;
+      api("/rest/v1/site_settings?on_conflict=key", {
+        method: "POST",
+        prefer: "resolution=merge-duplicates,return=representation",
+        body: POPUP_CHAVES.map(function (chave) {
+          return { key: chave, value: valores[chave] };
+        })
+      }).then(function () { return carregar(); })
+        .then(function () {
+          desenharPopup();
+          desenharResumo();
+          atualizarBadges();
+          toast(ligado.checked
+            ? "Pop-up salvo e ligado no site."
+            : "Pop-up salvo e desligado no site.");
+        })
+        .catch(function (e) { toast("Não salvou: " + e.message, true); })
+        .then(function () { salvar.disabled = false; });
+    });
+
+    if (apagar) {
+      apagar.addEventListener("click", function () {
+        if (!apagar.dataset.confirmando) {
+          apagar.dataset.confirmando = "1";
+          apagar.textContent = "Confirmar? Apaga o pop-up do painel";
+          setTimeout(function () {
+            delete apagar.dataset.confirmando;
+            apagar.textContent = "Apagar e voltar ao pop-up de Natal";
+          }, 5000);
+          return;
+        }
+        apagar.disabled = true;
+        api("/rest/v1/site_settings?key=in.(" + POPUP_CHAVES.join(",") + ")",
+          { method: "DELETE" })
+          .then(function () { return carregar(); })
+          .then(function () {
+            desenharPopup();
+            desenharResumo();
+            atualizarBadges();
+            toast("Pop-up do painel apagado. O site voltou ao pop-up " +
+              "de Natal (1 a 26 de dezembro).");
+          })
+          .catch(function (e) {
+            toast("Não apagou: " + e.message, true);
+            apagar.disabled = false;
+          });
+      });
+    }
+  }
+
   /* ---------- contatos ---------- */
   function desenharContatos() {
     var secao = $("aba-contatos");
@@ -1871,6 +2278,7 @@ function iniciarPainel() {
     desenharEquipe();
     desenharMarcas();
     desenharContatos();
+    desenharPopup();
     atualizarBadges();
     atualizarSeloAlteracoes();
   }

@@ -599,101 +599,9 @@
   body.balao-equipe-oculto .balao-equipe{display:none}
 
 
-  /* ---------- novidades (Instagram) ----------
-     Página separada (#novidades), igual à da equipe: sai da página
-     inicial e vira página própria. As publicações vêm do painel
-     (aba Novidades): ou o link do feed automático (serviço conectado
-     ao Instagram), ou os links dos posts colados um por linha, que o
-     site embute aqui. Sem nada salvo no painel, mostra o convite para
-     seguir @modeleletronica — nenhum post é inventado. */
-  body:not(.pagina-novidades) #novidades{display:none}
-  body.pagina-novidades main > *:not(#novidades){display:none}
-  body.pagina-novidades #novidades{padding:44px 0 64px; min-height:60vh}
-  .novidades-grade{
-    display:grid; gap:20px; align-items:start;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-  }
-  @media (max-width:1024px){ .novidades-grade{grid-template-columns:repeat(2,minmax(0,1fr))} }
-  @media (max-width:640px){ .novidades-grade{grid-template-columns:minmax(0,1fr)} }
-  .novidade-card{
-    background:var(--surface); border:1px solid var(--line);
-    border-radius:14px; overflow:hidden; box-shadow:var(--shadow);
-    display:flex; flex-direction:column; min-width:0;
-  }
-  .novidade-quadro{position:relative; height:600px; background:var(--surface-2)}
-  @media (max-width:640px){ .novidade-quadro{height:540px} }
-  .novidade-quadro iframe{
-    position:absolute; inset:0; width:100%; height:100%; border:0; display:block;
-  }
-  .novidade-link{
-    display:inline-flex; align-items:center; gap:8px; min-height:48px;
-    padding:10px 16px; font-weight:700; text-decoration:none; color:var(--blue-dark);
-  }
-  .novidade-link:hover{text-decoration:underline}
-  .novidade-link svg{width:19px; height:19px; flex:none}
-  .novidades-feed{
-    background:var(--surface); border:1px solid var(--line);
-    border-radius:14px; overflow:hidden; box-shadow:var(--shadow);
-  }
-  .novidades-feed iframe{width:100%; height:760px; border:0; display:block}
-  @media (max-width:640px){ .novidades-feed iframe{height:640px} }
-  .novidades-vazio{
-    max-width:640px; margin:0 auto; text-align:center;
-    background:var(--surface); border:1px solid var(--line);
-    border-radius:var(--radius); box-shadow:var(--shadow);
-    padding:44px 32px; display:flex; flex-direction:column;
-    align-items:center; gap:14px;
-  }
-  .novidades-vazio .icone{
-    width:72px; height:72px; border-radius:50%;
-    background:var(--blue-soft); color:var(--blue);
-    display:flex; align-items:center; justify-content:center;
-  }
-  .novidades-vazio .icone svg{width:34px; height:34px}
-  .novidades-vazio h3{font-size:clamp(1.7rem,4vw,2.2rem); font-weight:700; text-transform:uppercase}
-  .novidades-vazio p{color:var(--ink-soft); margin:0; max-width:480px}
-  .novidades-vazio .btn{margin-top:8px}
-  /* bloco de explicação da prévia (sai antes de publicar) */
-  .novidades-previa{
-    margin-top:44px; background:var(--surface);
-    border:1.5px dashed var(--blue); border-radius:var(--radius);
-    padding:28px; box-shadow:var(--shadow);
-  }
-  .novidades-previa h3{font-size:1.6rem; font-weight:700; text-transform:uppercase; margin-bottom:6px}
-  .novidades-previa > p{color:var(--ink-soft); margin:0 0 18px; max-width:760px}
-  .novidades-opcoes{display:grid; gap:16px; grid-template-columns:repeat(3,minmax(0,1fr))}
-  @media (max-width:1024px){ .novidades-opcoes{grid-template-columns:minmax(0,1fr)} }
-  .novidades-opcao{
-    background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:20px;
-  }
-  .novidades-opcao .selo-opcao{
-    display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.06em;
-    text-transform:uppercase; color:var(--blue-dark); background:var(--blue-soft);
-    border-radius:999px; padding:3px 12px; margin-bottom:10px;
-  }
-  .novidades-opcao h4{margin:0 0 8px; font-size:1.08rem}
-  .novidades-opcao p{margin:0; color:var(--ink-soft); font-size:.97rem}
-  .novidades-teste{
-    margin-top:22px; border-top:1px solid var(--line); padding-top:20px;
-  }
-  .novidades-teste label{font-weight:700; display:block; margin-bottom:8px}
-  .novidades-teste-linha{display:flex; flex-wrap:wrap; gap:10px}
-  .novidades-teste input{
-    flex:1 1 280px; min-width:0; font:inherit; color:var(--ink);
-    background:var(--bg); border:1.5px solid var(--line); border-radius:12px;
-    padding:12px 14px; min-height:48px;
-  }
-  .novidades-teste input:focus-visible{outline:3px solid var(--blue); outline-offset:2px}
-  .novidades-teste .ajuda{color:var(--ink-soft); font-size:.92rem; margin:8px 0 0}
-  .novidades-teste .erro{color:#b3261e; font-weight:600}
-  @media (prefers-color-scheme: dark){ .novidades-teste .erro{color:#f2b8b5} }
-  /* balão "Novidades da loja" ao lado do balão da equipe */
+  /* balão "Conheça nossa equipe" acima dos contatos */
   .baloes-inicio{display:flex; flex-wrap:wrap; gap:12px 16px; margin-bottom:26px}
   .baloes-inicio .balao-equipe{margin-bottom:0}
-  .balao-novidades{padding-left:18px}
-  body.equipe-oculta .balao-novidades,
-  body.balao-equipe-oculto .balao-novidades{display:inline-flex}
-  .balao-novidades svg{width:24px; height:24px}
 
   /* ---------- contato ---------- */
   .contato-grid{display:grid; grid-template-columns:minmax(0,380px) minmax(0,1fr); gap:22px; align-items:stretch; padding-bottom:64px}
@@ -745,6 +653,26 @@
   .mapa-rodape a{font-weight:700; text-decoration:none; padding:8px 0; display:inline-block}
   .mapa-rodape .credito{color:var(--ink-soft); font-size:.8rem}
   .mapa-rodape .credito a{font-weight:400; color:var(--ink-soft); padding:8px 0}
+
+  /* ---------- avaliações (Google Maps), abaixo dos contatos ---------- */
+  .avaliacoes-resumo{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 30px; display:flex; flex-wrap:wrap; gap:18px 32px; align-items:center;
+    justify-content:space-between; margin-bottom:18px;
+  }
+  .avaliacoes-nota{display:flex; align-items:center; gap:18px; min-width:0; flex:1 1 340px}
+  .avaliacoes-nota .nota{font-size:3.2rem; font-weight:800; line-height:1; letter-spacing:-.02em}
+  .avaliacoes-nota h3{font-size:1.25rem; font-weight:700; margin:0 0 4px}
+  .avaliacoes-nota p{color:var(--ink-soft); margin:0}
+  .avaliacoes-acoes{display:flex; flex-direction:column; gap:10px; flex:none}
+  .avaliacoes-acoes .btn{justify-content:center}
+  .avaliacoes-fonte{color:var(--ink-fainter); font-size:.9rem; margin:0 0 48px}
+  @media (max-width:640px){
+    .avaliacoes-resumo{padding:24px 20px}
+    .avaliacoes-acoes{width:100%}
+    .avaliacoes-acoes .btn{width:100%}
+    .avaliacoes-fonte{margin-bottom:36px}
+  }
 
   footer{border-top:1px solid var(--line); padding:28px 0 36px; color:var(--ink-soft); font-size:.95rem}
   .rodape{display:flex; flex-wrap:wrap; gap:10px 28px; align-items:center; justify-content:space-between; max-width:100%}
@@ -1148,8 +1076,8 @@
       <a class="nav-link" href="#garantias">Garantias</a>
       <a class="nav-link" href="#como-funciona">Como funciona</a>
       <a class="nav-link" id="nav-colaboradores" href="#colaboradores">Nossa Equipe</a>
-      <a class="nav-link" id="nav-novidades" href="#novidades">Novidades</a>
       <a class="nav-link" href="#contato">Contatos</a>
+      <a class="nav-link" href="#avaliacoes">Avaliações</a>
       <a class="nav-link" href="#duvidas">Dúvidas</a>
       <a class="btn btn-whats" href="https://wa.me/5542999990003?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20da%20Model%20Eletr%C3%B4nica%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
@@ -1544,69 +1472,11 @@
   </section>
 
 
-  <!-- Novidades: página separada (#novidades) com as publicações do
-       Instagram @modeleletronica. O conteúdo vem do painel (aba
-       Novidades): feed automático ou links de posts colados lá.
-       Sem nada salvo, fica só o convite para seguir a loja. -->
-  <section class="bloco" id="novidades" aria-labelledby="titulo-novidades">
-    <div class="wrap">
-      <a class="voltar-inicio" href="#inicio"><span class="seta-girando" aria-hidden="true">&larr;</span> Voltar para a página inicial</a>
-      <div class="bloco-head">
-        <div class="regua"></div>
-        <h2 id="titulo-novidades">Novidades da loja</h2>
-        <p>Promoções, chegadas e avisos que a Model Eletrônica publica no Instagram, reunidos aqui. Siga <a data-setting="instagram_url" href="https://www.instagram.com/modeleletronica/" target="_blank" rel="noopener">@modeleletronica</a> para ver tudo em primeira mão.</p>
-      </div>
-
-      <div class="novidades-feed" id="novidades-feed" hidden></div>
-      <div class="novidades-grade" id="novidades-grade" hidden></div>
-
-      <div class="novidades-vazio" id="novidades-vazio">
-        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></span>
-        <h3>Direto do nosso Instagram</h3>
-        <p>As publicações da loja aparecem nesta página assim que forem ligadas no painel. Enquanto isso, acompanhe as novidades no perfil da Model Eletrônica.</p>
-        <a class="btn btn-blue" data-setting="instagram_url" href="https://www.instagram.com/modeleletronica/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg> Seguir @modeleletronica</a>
-      </div>
-
-      <!-- Explicação da prévia: este bloco é só para aprovação e
-           sai do site antes de publicar. -->
-      <div class="novidades-previa" id="novidades-previa">
-        <h3>Prévia para aprovação: como as postagens chegam aqui</h3>
-        <p>Você pediu para postar no Instagram e cair sozinho nesta página. Dá, mas o Instagram não deixa um site comum puxar o feed só com o @ da loja. São três caminhos — a página acima já está pronta para os três, é só escolher:</p>
-        <div class="novidades-opcoes">
-          <div class="novidades-opcao">
-            <span class="selo-opcao">Automático · recomendado</span>
-            <h4>Feed conectado (widget)</h4>
-            <p>Um serviço de feed (ex.: LightWidget, Elfsight) é conectado uma vez ao @modeleletronica e gera um link de incorporação. Colando esse link na aba <strong>Novidades</strong> do painel, esta página passa a mostrar as postagens novas sozinha, sem você fazer nada a cada post. O plano grátis desses serviços costuma limitar quantidade de posts, frequência de atualização e pode mostrar a marca do serviço.</p>
-          </div>
-          <div class="novidades-opcao">
-            <span class="selo-opcao">Automático · oficial</span>
-            <h4>API oficial da Meta</h4>
-            <p>Exige conta profissional vinculada a uma Página do Facebook, um aplicativo na Meta e um token de acesso que vence e precisa ser renovado (o de longa duração dura cerca de 60 dias). Esse token <strong>não pode ficar no código público do site</strong>: precisa de um servidor guardando e renovando ele (ex.: função agendada no Supabase gravando os posts no banco). É o caminho mais trabalhoso e só compensa se o widget não atender.</p>
-          </div>
-          <div class="novidades-opcao">
-            <span class="selo-opcao">Manual · já funciona</span>
-            <h4>Colar o link no painel</h4>
-            <p>Postou no Instagram, abre a aba <strong>Novidades</strong> do painel e cola o link do post ou reels (um por linha). Ele aparece embutido aqui na hora, do jeito que está no Instagram. Sem token, sem custo e sem serviço de terceiros — só não é automático: depende de colar o link a cada postagem.</p>
-          </div>
-        </div>
-        <div class="novidades-teste">
-          <label for="novidades-teste-link">Teste agora: cole o link de um post ou reels da loja</label>
-          <div class="novidades-teste-linha">
-            <input id="novidades-teste-link" type="url" inputmode="url" placeholder="https://www.instagram.com/p/..." autocomplete="off">
-            <button class="btn btn-blue" id="novidades-teste-botao" type="button">Ver como fica</button>
-          </div>
-          <p class="ajuda" id="novidades-teste-ajuda">O teste vale só nesta tela e não salva nada. Para valer no site, o link entra pela aba Novidades do painel.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Contato -->
   <section class="bloco" id="contato">
     <div class="wrap">
       <div class="baloes-inicio">
         <a class="balao-equipe" href="#colaboradores"><span class="balao-equipe-fotos" aria-hidden="true"><img src="assets/equipe-mini-sabrina.jpg" alt="" width="160" height="160" loading="lazy"><img src="assets/equipe-mini-pamela.jpg" alt="" width="160" height="160" loading="lazy"></span>Conheça nossa equipe <span class="seta" aria-hidden="true">&rarr;</span></a>
-        <a class="balao-equipe balao-novidades" href="#novidades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>Novidades da loja <span class="seta" aria-hidden="true">&rarr;</span></a>
       </div>
         <div class="bloco-head">
         <div class="regua"></div>
@@ -1682,7 +1552,7 @@
             <div class="mapa-interativo" id="mapa-interativo" hidden></div>
           </div>
           <div class="mapa-rodape">
-            <a id="link-rotas" href="https://www.google.com/maps/dir/?api=1&amp;destination=Model%20Eletr%C3%B4nica%2C%20Rua%20Coronel%20Guilherme%20de%20Paula%2C%20947%20-%20Centro%2C%20Laranjeiras%20do%20Sul%20-%20PR%2C%2085301-220" target="_blank" rel="noopener">Traçar rota até a loja →</a>
+            <a id="link-rotas" href="https://www.google.com/maps/dir/?api=1&amp;destination=-25.404464,-52.415994" target="_blank" rel="noopener">Traçar rota até a loja →</a>
             <span class="credito">
               <a href="https://www.google.com/maps/search/?api=1&amp;query=Model%20Eletr%C3%B4nica%2C%20Rua%20Coronel%20Guilherme%20de%20Paula%2C%20947%20-%20Centro%2C%20Laranjeiras%20do%20Sul%20-%20PR%2C%2085301-220" target="_blank" rel="noopener">Abrir no Google Maps</a>
               · <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a>
@@ -1690,6 +1560,32 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Avaliações do Google Maps, logo abaixo dos contatos: só o
+       resumo (nota 4,5 em 47 avaliações, consultado em 21/12/2026)
+       e o botão para ver todas no Google Maps. -->
+  <section class="bloco" id="avaliacoes">
+    <div class="wrap">
+      <div class="bloco-head">
+        <div class="regua"></div>
+        <h2>Avaliações</h2>
+      </div>
+      <div class="avaliacoes-resumo">
+        <div class="avaliacoes-nota">
+          <div class="nota" aria-label="Nota 4,5 de 5">4,5</div>
+          <div>
+            <h3>Avaliações no Google Maps</h3>
+            <p>47 avaliações de clientes da Model Eletrônica. Se já foi atendido pela loja, deixe também a sua por lá.</p>
+          </div>
+        </div>
+        <div class="avaliacoes-acoes">
+          <a class="btn btn-blue" href="https://www.google.com/maps/search/?api=1&amp;query=Model%20Eletr%C3%B4nica%2C%20Rua%20Coronel%20Guilherme%20de%20Paula%2C%20947%20-%20Centro%2C%20Laranjeiras%20do%20Sul%20-%20PR%2C%2085301-220" target="_blank" rel="noopener">Ver todas no Google Maps</a>
+          <a class="btn btn-ghost" href="https://search.google.com/local/writereview?placeid=ChIJxyfZTgbL75QRq2MrjQr0BkE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26 6.6.57-5 4.36 1.5 6.45L12 16.9 5.99 19.64 7.5 13.19l-5-4.36 6.6-.57L12 2z"/></svg>Deixe sua avaliação</a>
+        </div>
+      </div>
+      <p class="avaliacoes-fonte">Fonte: Google Maps — nota consultada em 21/12/2026.</p>
     </div>
   </section>
 
@@ -1739,10 +1635,10 @@
     <a href="#garantias">Garantias</a>
     <a href="#como-funciona">Como funciona</a>
     <a href="#colaboradores">Nossa Equipe</a>
-    <a href="#novidades">Novidades</a>
     <a href="#contato">Contatos</a>
+    <a href="#avaliacoes">Avaliações</a>
     <a href="#duvidas">Dúvidas</a>
-    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Model%20Eletr%C3%B4nica%2C%20Rua%20Coronel%20Guilherme%20de%20Paula%2C%20947%20-%20Centro%2C%20Laranjeiras%20do%20Sul%20-%20PR%2C%2085301-220" target="_blank" rel="noopener">Traçar rota até a loja</a>
+    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=-25.404464,-52.415994" target="_blank" rel="noopener">Traçar rota até a loja</a>
   </nav>
   <div class="wrap credito-criador">
     <span>Desenvolvido por:</span>
@@ -2560,129 +2456,6 @@
 </script>
 
 <script>
-/* Novidades (Instagram): monta a página #novidades com o que o
-   painel salvou em site_settings —
-   instagram_feed_url: link de incorporação de um serviço de feed
-     conectado ao @modeleletronica (atualiza sozinho);
-   instagram_posts: links de posts/reels, um por linha, embutidos
-     aqui pelo endereço oficial /embed/ do Instagram.
-   Sem nada salvo, fica o convite para seguir a loja (nenhum post
-   inventado). O teste da prévia só mostra o post nesta tela. */
-(function () {
-  "use strict";
-  var grade = document.getElementById("novidades-grade");
-  var feed = document.getElementById("novidades-feed");
-  var vazio = document.getElementById("novidades-vazio");
-  if (!grade || !feed || !vazio) return;
-  var ICONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>';
-
-  function permalink(valor) {
-    var m = String(valor || "").trim().match(
-      /^https?:\/\/(?:www\.)?instagram\.com\/(p|reel|tv)\/([A-Za-z0-9_-]+)\/?(?:[?#].*)?$/i);
-    return m ? "https://www.instagram.com/" + m[1].toLowerCase() + "/" + m[2] + "/" : null;
-  }
-  /* iframe só entra quando o cartão se aproxima da tela */
-  var observador = ("IntersectionObserver" in window)
-    ? new IntersectionObserver(function (entradas) {
-        entradas.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          observador.unobserve(e.target);
-          var quadro = e.target.querySelector(".novidade-quadro");
-          if (quadro && !quadro.querySelector("iframe")) {
-            quadro.appendChild(criarIframe(e.target.getAttribute("data-embed")));
-          }
-        });
-      }, { rootMargin: "600px 0px" })
-    : null;
-  function criarIframe(src) {
-    var f = document.createElement("iframe");
-    f.src = src;
-    f.loading = "lazy";
-    f.scrolling = "no";
-    f.title = "Publicação da Model Eletrônica no Instagram";
-    f.setAttribute("sandbox",
-      "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
-    f.setAttribute("referrerpolicy", "no-referrer");
-    return f;
-  }
-  function cartao(link) {
-    var card = document.createElement("article");
-    card.className = "novidade-card";
-    card.setAttribute("data-embed", link + "embed/");
-    var quadro = document.createElement("div");
-    quadro.className = "novidade-quadro";
-    card.appendChild(quadro);
-    var a = document.createElement("a");
-    a.className = "novidade-link";
-    a.href = link;
-    a.target = "_blank";
-    a.rel = "noopener";
-    a.innerHTML = ICONE;
-    a.appendChild(document.createTextNode("Ver no Instagram"));
-    card.appendChild(a);
-    if (observador) observador.observe(card);
-    else quadro.appendChild(criarIframe(link + "embed/"));
-    return card;
-  }
-  function mostrar() {
-    var temFeed = !feed.hidden && feed.children.length > 0;
-    var temPosts = grade.children.length > 0;
-    grade.hidden = !temPosts;
-    vazio.hidden = temFeed || temPosts;
-  }
-
-  window.__novidadesDoPainel = function (cfg) {
-    cfg = cfg || {};
-    var feedUrl = String(cfg.feed || "").trim();
-    if (/^https:\/\//i.test(feedUrl) && !feed.children.length) {
-      var f = document.createElement("iframe");
-      f.src = feedUrl;
-      f.loading = "lazy";
-      f.title = "Publicações da Model Eletrônica no Instagram";
-      f.setAttribute("sandbox",
-        "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");
-      f.setAttribute("referrerpolicy", "no-referrer");
-      feed.appendChild(f);
-      feed.hidden = false;
-    }
-    var vistos = {};
-    String(cfg.posts || "").split(/[\n,;]+/).forEach(function (linha) {
-      var link = permalink(linha);
-      if (link && !vistos[link]) {
-        vistos[link] = true;
-        grade.appendChild(cartao(link));
-      }
-    });
-    mostrar();
-  };
-
-  /* teste da prévia: cola o link e vê o post aqui, sem salvar */
-  var entrada = document.getElementById("novidades-teste-link");
-  var botao = document.getElementById("novidades-teste-botao");
-  var ajuda = document.getElementById("novidades-teste-ajuda");
-  function testar() {
-    var link = permalink(entrada.value);
-    if (!link) {
-      ajuda.textContent = "Esse link não parece ser de um post ou reels do Instagram. Copie o link da publicação (instagram.com/p/... ou /reel/...) e tente de novo.";
-      ajuda.classList.add("erro");
-      entrada.focus();
-      return;
-    }
-    ajuda.classList.remove("erro");
-    ajuda.textContent = "É assim que a publicação aparece aqui. Para valer no site, cole esse mesmo link na aba Novidades do painel.";
-    grade.insertBefore(cartao(link), grade.firstChild);
-    mostrar();
-    grade.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-  if (entrada && botao) {
-    botao.addEventListener("click", testar);
-    entrada.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") { e.preventDefault(); testar(); }
-    });
-  }
-})();
-</script>
-<script>
 /* Ligacao com o banco (Supabase), embutida neste arquivo.
    Fontes e mapa ficam em arquivos próprios na pasta assets/,
    que precisa ir junto do index.html ao publicar.
@@ -2903,15 +2676,6 @@ window.MODEL_SUPABASE = {
         });
       }
     }
-    /* novidades (aba Novidades do painel): feed automático e/ou
-       links de posts colados lá; sem as chaves, a página fica com
-       o convite para seguir a loja */
-    if (window.__novidadesDoPainel) {
-      window.__novidadesDoPainel({
-        posts: bruto.instagram_posts || "",
-        feed: bruto.instagram_feed_url || ""
-      });
-    }
   }
 
   /* ---------- marcas autorizadas (authorized_brands) ---------- */
@@ -3128,31 +2892,25 @@ window.MODEL_SUPABASE = {
 })();
 </script>
 <script>
-/* Páginas separadas: com #colaboradores ou #novidades no endereço,
-   só aquela seção aparece (equipe em grade, novidades do Instagram);
-   nos outros endereços, a página inicial aparece normal e rola até
-   a seção pedida. */
+/* Página separada: com #colaboradores no endereço, só a seção da
+   equipe aparece (em grade); nos outros endereços, a página inicial
+   aparece normal e rola até a seção pedida. */
 (function () {
   "use strict";
   var tituloPadrao = document.title;
   function aplicarPagina() {
     var colaboradores = location.hash === "#colaboradores";
-    var novidades = location.hash === "#novidades";
     document.body.classList.toggle("pagina-colaboradores", colaboradores);
-    document.body.classList.toggle("pagina-novidades", novidades);
-    [["nav-colaboradores", colaboradores],
-     ["nav-novidades", novidades]].forEach(function (par) {
-      var link = document.getElementById(par[0]);
-      if (!link) return;
-      link.classList.toggle("ativo", par[1]);
-      if (par[1]) link.setAttribute("aria-current", "page");
+    var link = document.getElementById("nav-colaboradores");
+    if (link) {
+      link.classList.toggle("ativo", colaboradores);
+      if (colaboradores) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
-    });
-    if (colaboradores || novidades) {
-      document.title = (colaboradores
-        ? "Nossa Equipe" : "Novidades") + " — Model Eletrônica";
+    }
+    if (colaboradores) {
+      document.title = "Nossa Equipe — Model Eletrônica";
       window.scrollTo(0, 0);
-      if (colaboradores && window.__equipeCarrosselParar) {
+      if (window.__equipeCarrosselParar) {
         window.__equipeCarrosselParar();
       }
     } else {

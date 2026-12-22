@@ -103,7 +103,14 @@
         return;
       }
       caixa.hidden = false;
+      /* Centro e marcador fixos nas coordenadas exatas da loja
+         (Rua Coronel Guilherme de Paula, 947 - Centro, Laranjeiras
+         do Sul - PR). Não buscar pelo nome: existe loja de mesmo
+         nome em Nova Prata/RS e a busca já caiu lá. */
+      var loja = { lat: -25.404464, lng: -52.415994 };
       var mapa = MapHelpers.mountMap(caixa, {
+        center: loja,
+        zoom: 15,
         places: [{
           label: "Model Eletrônica",
           venue: "Model Eletrônica",
@@ -111,8 +118,8 @@
           locality: "Laranjeiras do Sul",
           region: "PR",
           country: "Brasil",
-          lat: -25.404464,
-          lng: -52.415994
+          lat: loja.lat,
+          lng: loja.lng
         }],
         baseStyle: "light"
       }, mostrarReserva);

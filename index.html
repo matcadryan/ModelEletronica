@@ -2126,9 +2126,9 @@
      não responder em 2 segundos, o padrão aparece do mesmo jeito;
      se a resposta chegar depois, ela corrige o que estiver aberto
      (sem reabrir o que a pessoa já fechou).
-     Uma vez por visitante: ao aparecer, o pop-up fica marcado no
-     navegador da pessoa (localStorage) e não abre de novo nas
-     próximas visitas. O de Natal é marcado por ano, então no
+     Uma vez por entrada no site: ao aparecer e ao fechar, fica marcado na
+     sessão (sessionStorage): fechar, navegar ou recarregar na mesma aba não repete;
+     fechar a aba e entrar de novo mostra outra vez. O de Natal é marcado por ano, então no
      Natal seguinte ele aparece uma vez de novo; fora do Natal,
      a marca é do conteúdo salvo no painel, então um pop-up novo
      ou alterado aparece uma vez para cada visitante. Outro
@@ -2176,7 +2176,7 @@
   function vistos() {
     try {
       var lista = JSON.parse(
-        window.localStorage.getItem(CHAVE_VISTO) || "[]");
+        window.sessionStorage.getItem(CHAVE_VISTO) || "[]");
       return Array.isArray(lista) ? lista : [];
     } catch (e) { return []; }
   }
@@ -2188,13 +2188,13 @@
     try {
       var lista = vistos();
       if (lista.indexOf(chave) === -1) lista.push(chave);
-      window.localStorage.setItem(
+      window.sessionStorage.setItem(
         CHAVE_VISTO, JSON.stringify(lista.slice(-6)));
     } catch (e) { /* sem armazenamento (ex.: aba privada):
                       o pop-up pode aparecer de novo */ }
   }
 
-  function fecharPopup() {
+  function fecharPopup() { marcarVisto(chaveAtual);
     aberto = false;
     fechadoPelaPessoa = true;
     popup.classList.remove("aberto");

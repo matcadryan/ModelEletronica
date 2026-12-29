@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin.html
+
+Sitemap: https://modeleletronica.vercel.app/sitemap.xml

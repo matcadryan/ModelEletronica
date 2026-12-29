@@ -1516,7 +1516,7 @@ function iniciarPainel() {
       : EQUIPE_PADRAO.map(function (m) { return Object.assign({ _novo: true }, m); });
     if (!dados.equipe.length) {
       secao.appendChild(el("p", "vazio",
-        "A equipe ainda não está no banco. Abaixo estão as pessoas atuais do site: salve cada uma (ou use “Preencher banco”) para começar a editar por aqui."));
+        "A equipe ainda não está no banco. Use + Adicionar pessoa abaixo para cadastrar manualmente."));
     }
     lista.forEach(function (membro) { secao.appendChild(cardMembro(membro)); });
     var add = el("button", "btn btn-ghost", "+ Adicionar pessoa");
@@ -2313,7 +2313,7 @@ function iniciarPainel() {
         })
       })
     ];
-    if (!dados.equipe.length) {
+    if (!dados.equipe.length && EQUIPE_PADRAO.length) {
       tarefas.push(api("/rest/v1/team_members", {
         method: "POST",
         body: EQUIPE_PADRAO.map(function (m) {
